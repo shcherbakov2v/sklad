@@ -104,7 +104,7 @@ a.lnk{color:var(--car);text-decoration:none;font-weight:600}
 <script>
 (function(){
 window.MGS={$:$,load:load,upd:upd,submitStart:submitStart,submitOrder:submitOrder,submitFix:submitFix,submitAcc:submitAcc,otherColor:otherColor,openPanel:openPanel,closePanel:closePanel,bump:bump,askCancel:askCancel,arm:arm,fillFix:fillFix};
-var KEY=(new URLSearchParams(location.search).get("k")||""),API="https://script.google.com/macros/s/AKfycbznEZgZJ7AYCzsW_Tj9-vtp0jJX396qWrtYn-ZkSq9-NtggNgxyb8CcH1QfojQd1GRHeA/exec",INIT="",S=null,busy=false,P=null,lastPanel=null,armed={};
+var VER="7",KEY=(new URLSearchParams(location.search).get("k")||""),API="https://script.google.com/macros/s/AKfycbznEZgZJ7AYCzsW_Tj9-vtp0jJX396qWrtYn-ZkSq9-NtggNgxyb8CcH1QfojQd1GRHeA/exec",INIT="",S=null,busy=false,P=null,lastPanel=null,armed={};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function main(){return S.colors[0]}
@@ -247,6 +247,10 @@ function submitFix(){var c=$("fixCol").value;if(c=="__new")c=$("fixNew").value.t
 try{$("who").value=localStorage.getItem("who")||""}catch(e){}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&S&&!P&&!busy)load()});
 applyTheme(null);
+/* свежая версия: если на GitHub выложили новую, а Telegram показал старую из кэша — перезагрузить */
+if(API&&window.fetch){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+ if(!j||!j.v||String(j.v)===VER)return;var q=location.search.replace(/^\?/,"").split("&").filter(function(x){return x&&x.indexOf("v=")!==0});
+ if(new RegExp("[?&]v="+j.v+"(&|$)").test(location.search))return;q.push("v="+j.v);location.replace(location.pathname+"?"+q.join("&")+location.hash)}).catch(function(){})}
 getInit(function(init,theme){INIT=init||"";applyTheme(theme);
  if(!INIT&&!KEY){$("main").innerHTML='<div class="card empty">Откройте склад кнопкой «✏️ Открыть склад» в закреплённом сообщении группы в Telegram.</div>';return}
  load()});
