@@ -85,7 +85,6 @@ a.lnk{color:var(--car);text-decoration:none;font-weight:600}
 .empty{color:var(--mu);font-size:14px;margin-top:12px;text-align:center;font-style:italic}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--acc);color:var(--acctx);padding:11px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 #toast.on{opacity:.97}
-#dbg{position:fixed;left:6px;right:6px;bottom:4px;font:11px/1.3 monospace;color:#888;pointer-events:none;z-index:99;white-space:pre-wrap;word-break:break-all;background:rgba(0,0,0,.04)}
 </style>
 </head>
 <body>
@@ -96,13 +95,15 @@ a.lnk{color:var(--car);text-decoration:none;font-weight:600}
 <circle cx="32" cy="36" r="19.6" fill="none" stroke="#c78d5b" stroke-width=".8"/>
 <text x="32" y="42.5" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="17" font-weight="600" fill="var(--tx)">MG</text></svg>
 <div class="bt"><span class="script">Made Gently</span><span class="sub">склад звеньев</span></div></div>
-<span class="me"><span id="meName"></span><button class="rf" onclick="load(true)" title="Обновить">↻</button></span></div>
+<span class="me"><span id="meName"></span><button class="rf" onclick="MGS.load(true)" title="Обновить">↻</button></span></div>
 <div class="weave"></div>
 <div id="whoBox" class="who hidden">Вношу: <input id="who" placeholder="ваше имя" list="names" autocomplete="off"><datalist id="names"></datalist></div>
 <div id="main"><div class="card empty">Загружаю…</div></div>
 <div id="panel" class="card hidden"></div>
-<div id="toast"></div><div id="bar"></div><div id="dbg"></div>
+<div id="toast"></div><div id="bar"></div>
 <script>
+(function(){
+window.MGS={$:$,load:load,upd:upd,submitStart:submitStart,submitOrder:submitOrder,submitFix:submitFix,submitAcc:submitAcc,otherColor:otherColor,openPanel:openPanel,closePanel:closePanel,bump:bump,askCancel:askCancel,arm:arm,fillFix:fillFix};
 var KEY=(new URLSearchParams(location.search).get("k")||""),API="https://script.google.com/macros/s/AKfycbznEZgZJ7AYCzsW_Tj9-vtp0jJX396qWrtYn-ZkSq9-NtggNgxyb8CcH1QfojQd1GRHeA/exec",INIT="",S=null,busy=false,P=null,lastPanel=null,armed={};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -156,16 +157,16 @@ function call(fn,args,okMsg){if(busy)return;setBusy(true);working(true);if(!last
   function(m){setBusy(false);working(false);if(!P)render();else{var b=lastBtn;if(b&&b._txt!=null){b.innerHTML=b._txt;b.className=b.className.replace(" wait","")}upd()}toast("⚠️ "+m);hap("error")})}
 window.onerror=function(msg,src,line){try{toast("⚠️ Ошибка на странице: "+msg+" ("+line+")")}catch(e){}};
 function load(manual){$("bar").className="on";rpc("apiState",[auth()],function(s){$("bar").className="";S=s;setupMe();if(!P)render();if(manual)toast("Обновлено")},
- function(m){$("bar").className="";if(!S)$("main").innerHTML='<div class="card"><div class="warn" style="margin:0">'+esc(m)+'</div><button class="big ghost" onclick="load(true)">Попробовать ещё раз</button></div>';else toast("⚠️ "+m)})}
+ function(m){$("bar").className="";if(!S)$("main").innerHTML='<div class="card"><div class="warn" style="margin:0">'+esc(m)+'</div><button class="big ghost" onclick="MGS.load(true)">Попробовать ещё раз</button></div>';else toast("⚠️ "+m)})}
 
 /* ---------- главный экран ---------- */
 function free(z,c){return Math.max(0,(z.qty[c]||0)-(z.res[c]||0))}
 function render(){if(!S)return;var h="";
- h+='<div class="card"><h2>Заказы</h2><button class="big" onclick="openPanel(\'order\')"><span class="plus">+</span>Новый заказ</button>';
+ h+='<div class="card"><h2>Заказы</h2><button class="big" onclick="MGS.openPanel(\'order\')"><span class="plus">+</span>Новый заказ</button>';
  if(!S.orders.length)h+='<div class="empty">Заказов в работе нет</div>';
  S.orders.forEach(function(o){h+=orderCard(o)});
  h+="</div>"+stockCard()+printerCard();
- h+='<button class="big ghost" onclick="openPanel(\'fix\')">Поправить остатки</button>';
+ h+='<button class="big ghost" onclick="MGS.openPanel(\'fix\')">Поправить остатки</button>';
  $("main").innerHTML=h;armed={}}
 function orderCard(o){
  var tag=o.short.length?'<span class="tag w"><i></i>ждёт печати</span>':'<span class="tag ok"><i></i>всё есть</span>';
@@ -174,7 +175,7 @@ function orderCard(o){
  if(o.short.length)h+='<div class="mu sh">Не хватает: '+o.short.map(function(x){return x.size+" см — "+x.pieces+" шт"}).join(", ")+"</div>";
  if(o.comment)h+='<div class="mu cm">«'+esc(o.comment)+'»</div>';
  h+='<div class="mu">принял(а) '+esc(o.by||"—")+" · "+dm(o.created)+"</div>";
- h+='<div class="ord-b"><button class="sm ok" onclick="arm(this,\'ship\','+o.id+')">Отправлен</button><button class="sm gh" onclick="arm(this,\'cancel\','+o.id+')">Отменить</button></div></div>';
+ h+='<div class="ord-b"><button class="sm ok" onclick="MGS.arm(this,\'ship\','+o.id+')">Отправлен</button><button class="sm gh" onclick="MGS.arm(this,\'cancel\','+o.id+')">Отменить</button></div></div>';
  return h}
 function arm(b,act,id){var k=act+id;
  if(armed[k]){armed={};if(act=="ship")call("apiShipOrder",[id],"Заказ №"+id+" отправлен ✓");else call("apiCancelOrder",[id],"Заказ №"+id+" отменён");return}
@@ -189,39 +190,39 @@ function stockCard(){var c=main(),fr=0,rs=0,h='<div class="card tbl"><h2>Ост�
  return h+"</div>"}
 function printerCard(){var h='<div class="card"><h2>Принтер</h2>';
  if(S.job){var j=S.job;h+='<div class="job">'+j.items.map(function(i){return i.size+" см × "+i.count}).join(", ")+'</div><div class="eta">'+esc(lc(j.color))+' · готово примерно в <b>'+hm(j.eta)+"</b>"+(j.who?" · поставил(а) "+esc(j.who):"")+"</div>";
-  h+='<button class="big ok" onclick="openPanel(\'acc\')">Принять печать</button>'}
- else h+='<div class="eta">Сейчас ничего не печатается</div><button class="big" onclick="openPanel(\'start\')">Поставил на печать</button>';
+  h+='<button class="big ok" onclick="MGS.openPanel(\'acc\')">Принять печать</button>'}
+ else h+='<div class="eta">Сейчас ничего не печатается</div><button class="big" onclick="MGS.openPanel(\'start\')">Поставил на печать</button>';
  var D=S.defects;if(D&&D.total)h+='<div class="hint">Брак за '+D.days+" дн.: "+D.bad+" из "+D.total+" шт ("+pct(D.bad,D.total)+")</div>";
  return h+"</div>"}
 
 /* ---------- панели ---------- */
 var CANCEL_TXT="Поставил по ошибке — убрать без приёмки",cancelArmed=false;
 function askCancel(){if(!cancelArmed){cancelArmed=true;$("cancelBtn").textContent="Точно убрать запись? Нажми ещё раз";setTimeout(function(){cancelArmed=false;if($("cancelBtn"))$("cancelBtn").textContent=CANCEL_TXT},4000);return}cancelArmed=false;call("apiCancelPrint",[],"Запись о печати убрана")}
-function stepper(id,val){return'<div class="step"><button onclick="bump(\''+id+'\',-1)">−</button><input id="'+id+'" type="number" inputmode="numeric" min="0" value="'+val+'" oninput="upd()"><button onclick="bump(\''+id+'\',1)">+</button></div>'}
+function stepper(id,val){return'<div class="step"><button onclick="MGS.bump(\''+id+'\',-1)">−</button><input id="'+id+'" type="number" inputmode="numeric" min="0" value="'+val+'" oninput="MGS.upd()"><button onclick="MGS.bump(\''+id+'\',1)">+</button></div>'}
 function bump(id,d){var e=$(id);e.value=Math.max(0,(parseInt(e.value,10)||0)+d);upd()}
 function val(id){return Math.max(0,parseInt(($(id)||{}).value,10)||0)}
-function colorLine(def){return'<div class="line">Цвет: <b id="colLbl">'+esc(def)+'</b> <a class="lnk" href="#" onclick="otherColor();return false">другой</a> <input id="col" class="hidden" list="cols" placeholder="например, чёрный" oninput="upd()"><datalist id="cols">'+S.colors.map(function(c){return'<option value="'+esc(c)+'">'}).join("")+"</datalist></div>"}
+function colorLine(def){return'<div class="line">Цвет: <b id="colLbl">'+esc(def)+'</b> <a class="lnk" href="#" onclick="MGS.otherColor();return false">другой</a> <input id="col" class="hidden" list="cols" placeholder="например, чёрный" oninput="MGS.upd()"><datalist id="cols">'+S.colors.map(function(c){return'<option value="'+esc(c)+'">'}).join("")+"</datalist></div>"}
 function otherColor(){$("col").className="";$("col").focus();$("colLbl").textContent=""}
 function colorVal(){var e=$("col");return e&&e.value.trim()?e.value.trim():main()}
 function findCol(w){w=norm(w).replace(/[^a-zа-я]/g,"");if(!w)return main();for(var i=0;i<S.colors.length;i++){var n=norm(S.colors[i]);if(n.indexOf(w)==0||(w.length>=3&&w.indexOf(n.slice(0,4))==0))return S.colors[i]}return null}
-function head(t){return'<div class="panel-h"><h2>'+t+'</h2><button class="x" onclick="closePanel()">Закрыть</button></div>'}
+function head(t){return'<div class="panel-h"><h2>'+t+'</h2><button class="x" onclick="MGS.closePanel()">Закрыть</button></div>'}
 function openPanel(t,keep){P=t;lastPanel=t;var h="",s=S;cancelArmed=false;
  if(t=="order"){h+=head("Новый заказ");
-  h+='<div class="line"><label class="lbl" for="city">Город</label><input id="city" class="wide" placeholder="например, Казань" autocomplete="off" oninput="upd()"></div>';
+  h+='<div class="line"><label class="lbl" for="city">Город</label><input id="city" class="wide" placeholder="например, Казань" autocomplete="off" oninput="MGS.upd()"></div>';
   h+='<div class="hint">Сколько комплектов (по '+s.setSize+" шт):</div>";
   s.sizes.forEach(function(z){h+='<div class="row"><span class="sz">'+z.size+" см</span>"+stepper("o"+z.size,0)+'<span class="sets" id="fr'+z.size+'"></span></div>'});
   h+=colorLine(main());
   h+='<div class="line"><label class="lbl" for="cmt">Комментарий — по желанию</label><textarea id="cmt" rows="2" class="wide" placeholder="имя, телефон, оплата"></textarea></div>';
-  h+='<div class="hint" id="ordInfo"></div><button id="go" class="big" onclick="submitOrder()">Создать заказ</button>'}
+  h+='<div class="hint" id="ordInfo"></div><button id="go" class="big" onclick="MGS.submitOrder()">Создать заказ</button>'}
  else if(t=="start"){h+=head("Что ставишь на печать?")+'<div class="hint">Сколько звеньев каждого размера на пластине. Полная пластина — кнопкой справа.</div>';
-  s.sizes.forEach(function(z){h+='<div class="row"><span class="sz">'+z.size+" см</span>"+stepper("n"+z.size,0)+'<button class="chip" onclick="$(\'n'+z.size+"').value="+z.perPlate+';upd()">полная '+z.perPlate+"</button></div>"});
-  h+=colorLine(main())+'<div class="line" id="etaLine"></div><div class="line">Готово к (если знаешь точнее): <input id="etaT" type="time" oninput="upd()"></div><button id="go" class="big" onclick="submitStart()">Поставил на печать</button>'}
+  s.sizes.forEach(function(z){h+='<div class="row"><span class="sz">'+z.size+" см</span>"+stepper("n"+z.size,0)+'<button class="chip" onclick="MGS.$(\'n'+z.size+"').value="+z.perPlate+';MGS.upd()">полная '+z.perPlate+"</button></div>"});
+  h+=colorLine(main())+'<div class="line" id="etaLine"></div><div class="line">Готово к (если знаешь точнее): <input id="etaT" type="time" oninput="MGS.upd()"></div><button id="go" class="big" onclick="MGS.submitStart()">Поставил на печать</button>'}
  else if(t=="acc"){h+=head("Приёмка печати")+'<div class="hint">Сколько годных после проверки? Остальное посчитается браком и на склад не пойдёт.</div>';
   s.job.items.forEach(function(it){h+='<div class="row"><span class="sz">'+it.size+" см</span>"+stepper("g"+it.size,it.count)+'<span class="sets" id="b'+it.size+'"></span></div>'});
-  h+='<button id="go" class="big ok" onclick="submitAcc()"></button><button id="cancelBtn" class="lnk2" onclick="askCancel()">'+CANCEL_TXT+"</button>"}
- else if(t=="fix"){h+=head("Поправить остатки")+'<div class="line">Цвет: <select id="fixCol" onchange="fillFix()">'+s.colors.map(function(c){return"<option>"+esc(c)+"</option>"}).join("")+'<option value="__new">другой…</option></select> <input id="fixNew" class="hidden" placeholder="название цвета"></div>';
+  h+='<button id="go" class="big ok" onclick="MGS.submitAcc()"></button><button id="cancelBtn" class="lnk2" onclick="MGS.askCancel()">'+CANCEL_TXT+"</button>"}
+ else if(t=="fix"){h+=head("Поправить остатки")+'<div class="line">Цвет: <select id="fixCol" onchange="MGS.fillFix()">'+s.colors.map(function(c){return"<option>"+esc(c)+"</option>"}).join("")+'<option value="__new">другой…</option></select> <input id="fixNew" class="hidden" placeholder="название цвета"></div>';
   s.sizes.forEach(function(z){h+='<div class="row"><span class="sz">'+z.size+" см</span>"+stepper("f"+z.size,z.qty[main()]||0)+'<span class="sets">шт</span></div>'});
-  h+='<div class="hint">Это фактическое количество звеньев на полке, резерв заказов сюда не входит.</div><button id="go" class="big" onclick="submitFix()">Сохранить</button>'}
+  h+='<div class="hint">Это фактическое количество звеньев на полке, резерв заказов сюда не входит.</div><button id="go" class="big" onclick="MGS.submitFix()">Сохранить</button>'}
  $("panel").innerHTML=h;$("panel").className="card";$("main").className="hidden";upd();window.scrollTo(0,0);tgBack(true);
  if(t=="order"&&!keep)setTimeout(function(){try{$("city").focus()}catch(e){}},50)}
 function closePanel(){$("panel").className="card hidden";$("main").className="";P=null;tgBack(false)}
@@ -243,23 +244,13 @@ function submitStart(){call("apiStartPrint",[colorVal(),items("n"),etaMs()],"З�
 function submitAcc(){var it=S.job.items.map(function(i){return{size:i.size,good:Math.min(i.count,val("g"+i.size))}});call("apiAcceptPrint",[it],"Принято ✓")}
 function submitFix(){var c=$("fixCol").value;if(c=="__new")c=$("fixNew").value.trim();if(!c){toast("Впиши название цвета");return}var v={};S.sizes.forEach(function(z){v[z.size]=val("f"+z.size)});call("apiSetStock",[c,v],"Сохранил ✓")}
 
-/* ВРЕМЕННО: диагностика нажатий на телефоне */
-var D={v:"v5",td:0,pd:0,ck:0,op:0,last:"-",at:"-",err:"-"};
-function dshow(){try{var tw=window.Telegram&&Telegram.WebApp,ua=navigator.userAgent;$("dbg").textContent=D.v+" · "+(tw?(tw.platform||"?")+" "+(tw.version||"?"):"no-tg")+" · "+(ua.match(/(iPhone OS [\d_]+|Android [\d.]+|Chrome\/\d+|Version\/[\d.]+)/g)||[]).join(" ")+"\nкасаний "+D.td+" · pointer "+D.pd+" · кликов "+D.ck+" · панель "+D.op+" · P="+(P||"-")+" busy="+(busy?1:0)+"\nпоследнее: "+D.last+"\nверхний элемент: "+D.at+"\nошибка: "+D.err}catch(e){}}
-function dname(t){if(!t||!t.tagName)return String(t);return t.tagName+(t.id?"#"+t.id:"")+(t.className&&typeof t.className=="string"?"."+t.className.split(" ").join("."):"")+(t.tagName=="BUTTON"?" «"+t.textContent.trim().slice(0,20)+"»":"")}
-function dtop(e){try{var p=e.touches&&e.touches[0]||e;var el=document.elementFromPoint(p.clientX,p.clientY);D.at=dname(el)+" @"+Math.round(p.clientX)+","+Math.round(p.clientY)}catch(x){}}
-window.addEventListener("touchstart",function(e){D.td++;D.last="touch → "+dname(e.target);dtop(e);dshow()},true);
-window.addEventListener("pointerdown",function(e){D.pd++;dshow()},true);
-window.addEventListener("click",function(e){D.ck++;D.last="click → "+dname(e.target);dtop(e);dshow()},true);
-window.addEventListener("error",function(e){D.err=(e.message||"?")+" ("+(e.lineno||"")+")";dshow()});
-var _op=openPanel;openPanel=function(){D.op++;dshow();try{return _op.apply(this,arguments)}catch(e){D.err="openPanel: "+e.message;dshow();throw e}};
-setInterval(dshow,1500);
 try{$("who").value=localStorage.getItem("who")||""}catch(e){}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&S&&!P&&!busy)load()});
 applyTheme(null);
 getInit(function(init,theme){INIT=init||"";applyTheme(theme);
  if(!INIT&&!KEY){$("main").innerHTML='<div class="card empty">Откройте склад кнопкой «✏️ Открыть склад» в закреплённом сообщении группы в Telegram.</div>';return}
  load()});
+})();
 </script>
 </body>
 </html>
