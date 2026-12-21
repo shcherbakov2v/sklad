@@ -85,6 +85,7 @@ a.lnk{color:var(--car);text-decoration:none;font-weight:600}
 .empty{color:var(--mu);font-size:14px;margin-top:12px;text-align:center;font-style:italic}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--acc);color:var(--acctx);padding:11px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 #toast.on{opacity:.97}
+#dbg{position:fixed;left:6px;right:6px;bottom:4px;font:11px/1.3 monospace;color:#888;pointer-events:none;z-index:99;white-space:pre-wrap;word-break:break-all;background:rgba(0,0,0,.04)}
 </style>
 </head>
 <body>
@@ -100,7 +101,7 @@ a.lnk{color:var(--car);text-decoration:none;font-weight:600}
 <div id="whoBox" class="who hidden">Вношу: <input id="who" placeholder="ваше имя" list="names" autocomplete="off"><datalist id="names"></datalist></div>
 <div id="main"><div class="card empty">Загружаю…</div></div>
 <div id="panel" class="card hidden"></div>
-<div id="toast"></div><div id="bar"></div>
+<div id="toast"></div><div id="bar"></div><div id="dbg"></div>
 <script>
 var KEY=(new URLSearchParams(location.search).get("k")||""),API="https://script.google.com/macros/s/AKfycbznEZgZJ7AYCzsW_Tj9-vtp0jJX396qWrtYn-ZkSq9-NtggNgxyb8CcH1QfojQd1GRHeA/exec",INIT="",S=null,busy=false,P=null,lastPanel=null,armed={};
 function $(id){return document.getElementById(id)}
@@ -242,6 +243,17 @@ function submitStart(){call("apiStartPrint",[colorVal(),items("n"),etaMs()],"З�
 function submitAcc(){var it=S.job.items.map(function(i){return{size:i.size,good:Math.min(i.count,val("g"+i.size))}});call("apiAcceptPrint",[it],"Принято ✓")}
 function submitFix(){var c=$("fixCol").value;if(c=="__new")c=$("fixNew").value.trim();if(!c){toast("Впиши название цвета");return}var v={};S.sizes.forEach(function(z){v[z.size]=val("f"+z.size)});call("apiSetStock",[c,v],"Сохранил ✓")}
 
+/* ВРЕМЕННО: диагностика нажатий на телефоне */
+var D={v:"v5",td:0,pd:0,ck:0,op:0,last:"-",at:"-",err:"-"};
+function dshow(){try{var tw=window.Telegram&&Telegram.WebApp,ua=navigator.userAgent;$("dbg").textContent=D.v+" · "+(tw?(tw.platform||"?")+" "+(tw.version||"?"):"no-tg")+" · "+(ua.match(/(iPhone OS [\d_]+|Android [\d.]+|Chrome\/\d+|Version\/[\d.]+)/g)||[]).join(" ")+"\nкасаний "+D.td+" · pointer "+D.pd+" · кликов "+D.ck+" · панель "+D.op+" · P="+(P||"-")+" busy="+(busy?1:0)+"\nпоследнее: "+D.last+"\nверхний элемент: "+D.at+"\nошибка: "+D.err}catch(e){}}
+function dname(t){if(!t||!t.tagName)return String(t);return t.tagName+(t.id?"#"+t.id:"")+(t.className&&typeof t.className=="string"?"."+t.className.split(" ").join("."):"")+(t.tagName=="BUTTON"?" «"+t.textContent.trim().slice(0,20)+"»":"")}
+function dtop(e){try{var p=e.touches&&e.touches[0]||e;var el=document.elementFromPoint(p.clientX,p.clientY);D.at=dname(el)+" @"+Math.round(p.clientX)+","+Math.round(p.clientY)}catch(x){}}
+window.addEventListener("touchstart",function(e){D.td++;D.last="touch → "+dname(e.target);dtop(e);dshow()},true);
+window.addEventListener("pointerdown",function(e){D.pd++;dshow()},true);
+window.addEventListener("click",function(e){D.ck++;D.last="click → "+dname(e.target);dtop(e);dshow()},true);
+window.addEventListener("error",function(e){D.err=(e.message||"?")+" ("+(e.lineno||"")+")";dshow()});
+var _op=openPanel;openPanel=function(){D.op++;dshow();try{return _op.apply(this,arguments)}catch(e){D.err="openPanel: "+e.message;dshow();throw e}};
+setInterval(dshow,1500);
 try{$("who").value=localStorage.getItem("who")||""}catch(e){}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&S&&!P&&!busy)load()});
 applyTheme(null);
