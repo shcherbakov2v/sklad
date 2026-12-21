@@ -6,7 +6,7 @@
 <title>Made Gently · склад</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* Made Gently: крем, тёмный шоколад, карамель плетёного кольца, олива */
 :root{--bg:#f6efe6;--card:#fcf8f2;--tx:#32261a;--mu:#7a6552;--line:#e8dccb;--acc:#4a3424;--acctx:#fbf6ee;--car:#9c6b3e;--ring:#c78d5b;
@@ -46,7 +46,12 @@ h2:before{content:"";width:12px;height:7px;border-radius:7px 0;background:var(--
 .big{display:block;width:100%;border:0;border-radius:14px;padding:14px;margin-top:10px;font-weight:600;font-size:16.5px;letter-spacing:.01em;font-family:inherit;background:var(--acc);color:var(--acctx)}
 .big.ok{background:var(--ok);color:var(--oktx)}.big.badbtn{background:var(--bad);color:#fff}
 .big.ghost{background:var(--card);color:var(--tx);border:1px solid var(--line);box-shadow:var(--shadow)}
-.big:disabled{opacity:.45}
+.big:disabled,.sm:disabled,.chip:disabled,.step button:disabled,.x:disabled{opacity:.45}
+.big.wait,.sm.wait{opacity:1!important}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:8px;vertical-align:-2px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,transparent,var(--ring),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:bar 1.1s linear infinite;display:none;z-index:9}
+#bar.on{display:block}@keyframes bar{from{background-position:-50% 0}to{background-position:150% 0}}
 .plus{display:inline-block;margin-right:6px;font-weight:400;font-size:20px;line-height:0;position:relative;top:1px}
 .ord{border-top:1px solid var(--line);padding:13px 0 4px}
 .ord:first-of-type{margin-top:6px}
@@ -95,7 +100,7 @@ a.lnk{color:var(--car);text-decoration:none;font-weight:600}
 <div id="whoBox" class="who hidden">Вношу: <input id="who" placeholder="ваше имя" list="names" autocomplete="off"><datalist id="names"></datalist></div>
 <div id="main"><div class="card empty">Загружаю…</div></div>
 <div id="panel" class="card hidden"></div>
-<div id="toast"></div>
+<div id="toast"></div><div id="bar"></div>
 <script>
 var KEY=(new URLSearchParams(location.search).get("k")||""),API="https://script.google.com/macros/s/AKfycbznEZgZJ7AYCzsW_Tj9-vtp0jJX396qWrtYn-ZkSq9-NtggNgxyb8CcH1QfojQd1GRHeA/exec",INIT="",S=null,busy=false,P=null,lastPanel=null,armed={};
 function $(id){return document.getElementById(id)}
@@ -106,7 +111,7 @@ function hm(ms){var d=new Date(ms);return("0"+d.getHours()).slice(-2)+":"+("0"+d
 function dm(ms){if(!ms)return"";var d=new Date(ms);return("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)}
 function dur(min){var h=Math.floor(min/60),m=Math.round(min%60);return(h?h+" ч ":"")+m+" мин"}
 function pct(a,b){return String(Math.round(a/b*1000)/10).replace(".",",")+"%"}
-function toast(t){var e=$("toast");e.textContent=t;e.className="on";clearTimeout(e._t);e._t=setTimeout(function(){e.className=""},2800)}
+function toast(t,hold){var e=$("toast");e.textContent=t;e.className="on";clearTimeout(e._t);if(!hold)e._t=setTimeout(function(){e.className=""},t.length>60?5000:2800)}
 function norm(s){return lc(s).replace(/ё/g,"е").trim()}
 
 /* ---------- вход: Telegram или секретная ссылка ---------- */
@@ -135,17 +140,22 @@ function setupMe(){var tg=S.me&&S.me.tg;$("whoBox").className=tg?"who hidden":"w
 function setBusy(on){busy=on;var b=document.querySelectorAll("button");for(var i=0;i<b.length;i++)if(b[i].className!="rf")b[i].disabled=on}
 function rpc(fn,args,ok,fail){
  if(!API&&window.google&&google.script&&google.script.run){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){fail(e&&e.message?e.message:String(e))});r[fn].apply(r,args);return}
- fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args}),credentials:"omit"})
+ var done=false,ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(done)return;done=true;try{ctl&&ctl.abort()}catch(e){}fail("Таблица Google не ответила за 30 секунд. Проверь интернет и попробуй ещё раз.")},30000);
+ var ok0=ok,fail0=fail;ok=function(x){if(done)return;done=true;clearTimeout(tm);ok0(x)};fail=function(m){if(done)return;done=true;clearTimeout(tm);fail0(m)};
+ fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args}),credentials:"omit",signal:ctl?ctl.signal:undefined})
  .then(function(r){return r.text()})
  .then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){}if(!j){fail("Таблица Google ответила не так, как ждали. Попробуй ещё раз.");return}if(j.ok)ok(j.result);else fail(j.error||"Ошибка")},
   function(){fail("Нет связи с таблицей Google. Проверь интернет и попробуй ещё раз.")})}
 function hap(t){try{Telegram.WebApp.HapticFeedback.notificationOccurred(t)}catch(e){}}
 function tgBack(on){try{var b=Telegram.WebApp.BackButton;if(on)b.show();else b.hide()}catch(e){}}
-function call(fn,args,okMsg){if(busy)return;setBusy(true);
- rpc(fn,[auth()].concat(args),function(s){busy=false;S=s;closePanel();render();toast(okMsg||"Готово ✓");hap("success")},
-  function(m){setBusy(false);if(!P)render();else upd();toast("⚠️ "+m);hap("error")})}
-function load(manual){rpc("apiState",[auth()],function(s){S=s;setupMe();if(!P)render();if(manual)toast("Обновлено")},
- function(m){if(!S)$("main").innerHTML='<div class="card"><div class="warn" style="margin:0">'+esc(m)+'</div><button class="big ghost" onclick="load(true)">Попробовать ещё раз</button></div>';else toast("⚠️ "+m)})}
+var lastBtn=null;document.addEventListener("click",function(e){var t=e.target;while(t&&t.tagName!="BUTTON")t=t.parentNode;lastBtn=t||null},true);
+function working(on){$("bar").className=on?"on":"";var b=lastBtn;if(on&&b&&document.body.contains(b)){b._txt=b.innerHTML;b.innerHTML='<span class="spin"></span>Сохраняю…';b.className+=" wait"}}
+function call(fn,args,okMsg){if(busy)return;setBusy(true);working(true);if(!lastBtn)toast("Сохраняю в таблицу…",true);
+ rpc(fn,[auth()].concat(args),function(s){busy=false;working(false);S=s;closePanel();render();toast(okMsg||"Готово ✓");hap("success")},
+  function(m){setBusy(false);working(false);if(!P)render();else{var b=lastBtn;if(b&&b._txt!=null){b.innerHTML=b._txt;b.className=b.className.replace(" wait","")}upd()}toast("⚠️ "+m);hap("error")})}
+window.onerror=function(msg,src,line){try{toast("⚠️ Ошибка на странице: "+msg+" ("+line+")")}catch(e){}};
+function load(manual){$("bar").className="on";rpc("apiState",[auth()],function(s){$("bar").className="";S=s;setupMe();if(!P)render();if(manual)toast("Обновлено")},
+ function(m){$("bar").className="";if(!S)$("main").innerHTML='<div class="card"><div class="warn" style="margin:0">'+esc(m)+'</div><button class="big ghost" onclick="load(true)">Попробовать ещё раз</button></div>';else toast("⚠️ "+m)})}
 
 /* ---------- главный экран ---------- */
 function free(z,c){return Math.max(0,(z.qty[c]||0)-(z.res[c]||0))}
