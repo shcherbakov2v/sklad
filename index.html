@@ -104,7 +104,7 @@ a.lnk{color:var(--car);text-decoration:none;font-weight:600}
 <script>
 (function(){
 window.MGS={$:$,load:load,upd:upd,submitStart:submitStart,submitOrder:submitOrder,submitFix:submitFix,submitAcc:submitAcc,otherColor:otherColor,openPanel:openPanel,closePanel:closePanel,bump:bump,askCancel:askCancel,arm:arm,fillFix:fillFix};
-var VER="7",KEY=(new URLSearchParams(location.search).get("k")||""),API="https://script.google.com/macros/s/AKfycbznEZgZJ7AYCzsW_Tj9-vtp0jJX396qWrtYn-ZkSq9-NtggNgxyb8CcH1QfojQd1GRHeA/exec",INIT="",S=null,busy=false,P=null,lastPanel=null,armed={};
+var VER="8",KEY=(new URLSearchParams(location.search).get("k")||""),API="https://script.google.com/macros/s/AKfycbznEZgZJ7AYCzsW_Tj9-vtp0jJX396qWrtYn-ZkSq9-NtggNgxyb8CcH1QfojQd1GRHeA/exec",INIT="",S=null,busy=false,P=null,lastPanel=null,armed={};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function main(){return S.colors[0]}
@@ -153,10 +153,12 @@ function tgBack(on){try{var b=Telegram.WebApp.BackButton;if(on)b.show();else b.h
 var lastBtn=null;document.addEventListener("click",function(e){var t=e.target;while(t&&t.tagName!="BUTTON")t=t.parentNode;lastBtn=t||null},true);
 function working(on){$("bar").className=on?"on":"";var b=lastBtn;if(on&&b&&document.body.contains(b)){b._txt=b.innerHTML;b.innerHTML='<span class="spin"></span>Сохраняю…';b.className+=" wait"}}
 function call(fn,args,okMsg){if(busy)return;setBusy(true);working(true);if(!lastBtn)toast("Сохраняю в таблицу…",true);
- rpc(fn,[auth()].concat(args),function(s){busy=false;working(false);S=s;closePanel();render();toast(okMsg||"Готово ✓");hap("success")},
+ rpc(fn,[auth()].concat(args),function(s){busy=false;working(false);S=s;snapSave();closePanel();render();toast(okMsg||"Готово ✓");hap("success")},
   function(m){setBusy(false);working(false);if(!P)render();else{var b=lastBtn;if(b&&b._txt!=null){b.innerHTML=b._txt;b.className=b.className.replace(" wait","")}upd()}toast("⚠️ "+m);hap("error")})}
 window.onerror=function(msg,src,line){try{toast("⚠️ Ошибка на странице: "+msg+" ("+line+")")}catch(e){}};
-function load(manual){$("bar").className="on";rpc("apiState",[auth()],function(s){$("bar").className="";S=s;setupMe();if(!P)render();if(manual)toast("Обновлено")},
+function snapSave(){try{localStorage.setItem("mg_state",JSON.stringify({t:Date.now(),s:S}))}catch(e){}}
+function snapRead(){try{var j=JSON.parse(localStorage.getItem("mg_state")||"null");if(j&&j.s&&j.s.sizes&&Date.now()-j.t<7*864e5)return j.s}catch(e){}return null}
+function load(manual){$("bar").className="on";rpc("apiState",[auth()],function(s){$("bar").className="";S=s;snapSave();setupMe();if(!P)render();if(manual)toast("Обновлено")},
  function(m){$("bar").className="";if(!S)$("main").innerHTML='<div class="card"><div class="warn" style="margin:0">'+esc(m)+'</div><button class="big ghost" onclick="MGS.load(true)">Попробовать ещё раз</button></div>';else toast("⚠️ "+m)})}
 
 /* ---------- главный экран ---------- */
@@ -253,6 +255,7 @@ if(API&&window.fetch){fetch("version.json?t="+Date.now(),{cache:"no-store"}).the
  if(new RegExp("[?&]v="+j.v+"(&|$)").test(location.search))return;q.push("v="+j.v);location.replace(location.pathname+"?"+q.join("&")+location.hash)}).catch(function(){})}
 getInit(function(init,theme){INIT=init||"";applyTheme(theme);
  if(!INIT&&!KEY){$("main").innerHTML='<div class="card empty">Откройте склад кнопкой «✏️ Открыть склад» в закреплённом сообщении группы в Telegram.</div>';return}
+ var sn=snapRead();if(sn){S=sn;setupMe();render()}
  load()});
 })();
 </script>
