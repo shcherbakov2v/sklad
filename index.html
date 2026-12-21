@@ -68,6 +68,33 @@ h2:before{content:"";width:12px;height:7px;border-radius:7px 0;background:var(--
 .oi-n{font-size:15px;color:var(--tx)}.oi-n b{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:700;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;margin-right:2px}
 .oi-p{color:var(--mu);font-size:14px;text-align:right;white-space:nowrap}.oi-p.w{color:var(--warn);font-weight:700}
 .oi.tot .oi-s,.oi.tot .oi-n{color:var(--mu);font-weight:600}.oi.tot .oi-n b{font-size:18px;color:var(--mu)}
+.pkbtn{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:8px;border:1px dashed var(--ring);background:transparent;color:var(--car);border-radius:12px;padding:9px 12px;font:inherit;font-size:14.5px;font-weight:600}
+.pk-svc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding:4px;border-radius:14px;background:var(--soft);margin:12px 0 4px}
+.pk-svc button{min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--mu);font:inherit;font-weight:700}
+.pk-svc button[aria-pressed="true"]{background:var(--acc);color:var(--acctx)}
+.pk-wait{color:var(--mu);padding:30px 0;text-align:center}
+.pk-head{margin-top:12px}.pk-eyebrow{margin:0 0 2px;color:var(--car);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.pk-h{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;margin:0;line-height:1.2;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.pk-lead{color:var(--mu);font-size:14px;margin:6px 0 0}
+.pk-fill{height:7px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:8px}.pk-fill i{display:block;height:100%;background:var(--ring);border-radius:6px}
+.pk-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.pk-fg{padding:10px 12px;border-radius:14px;background:var(--soft)}.pk-fg span{display:block;font-size:12.5px;color:var(--mu)}
+.pk-fg b{font-family:"Playfair Display",Georgia,serif;font-size:20px;font-weight:600;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}.pk-fg b.pk-acc{color:var(--car)}
+.pk-vtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;padding:4px;border-radius:14px;background:var(--soft)}
+.pk-vtabs button{min-height:38px;border:0;border-radius:10px;background:transparent;color:var(--mu);font:inherit;font-weight:600}
+.pk-vtabs button[aria-selected="true"]{background:var(--card);color:var(--tx);box-shadow:var(--shadow)}
+.pk-views{margin-top:8px}.pk-views[data-v="0"] .pk-view:nth-child(2),.pk-views[data-v="1"] .pk-view:nth-child(1){display:none}
+.pk-view{margin:0;padding:8px;border-radius:14px;background:var(--inp);border:1px solid var(--line)}
+.pk-view svg{display:block;width:100%;height:auto;max-height:440px}
+.pk-view text{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;fill:var(--tx);paint-order:stroke;stroke:var(--inp);stroke-linejoin:round}
+.pk-view .pk-dim{fill:var(--mu);stroke:none;font-weight:500}.pk-view .pk-badge{fill:#fbf6ee;stroke:none;font-weight:700}
+.pk-steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.pk-steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px;border-radius:14px;background:var(--soft)}
+.pk-no{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:14px;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;background:var(--acc);color:var(--acctx)}
+.pk-steps b{display:block}.pk-steps p{margin:3px 0 0;color:var(--mu);font-size:14.5px;line-height:1.5}
+.pk-ln{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-right:5px;border-radius:10px;background:#4a3424;color:#fbf6ee;font-size:11.5px;font-weight:700;vertical-align:1px}
+.pk-chip{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-weight:600;color:var(--tx)}.pk-chip i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.pk-alt{margin-top:12px;padding:12px 14px;border-radius:14px;border:1px dashed var(--ring);background:var(--soft);font-size:14.5px}
 .ocol{display:inline-block;margin-top:7px;padding:3px 10px;border-radius:999px;border:1px solid var(--warn);color:var(--warn);font-size:14px}
 .ord-b{display:flex;gap:8px;margin-top:10px}
 .sm{flex:1;border:0;border-radius:12px;padding:10px 8px;font:inherit;font-size:15px;font-weight:600}
@@ -111,8 +138,348 @@ a.lnk{color:var(--car);text-decoration:none;font-weight:600}
 <div id="toast"></div><div id="bar"></div>
 <script>
 (function(){
-window.MGS={$:$,load:load,editOrder:editOrder,upd:upd,submitStart:submitStart,submitOrder:submitOrder,submitFix:submitFix,submitAcc:submitAcc,otherColor:otherColor,openPanel:openPanel,closePanel:closePanel,bump:bump,askCancel:askCancel,arm:arm,fillFix:fillFix};
-var VER="10",KEY=(new URLSearchParams(location.search).get("k")||""),API="https://script.google.com/macros/s/AKfycbznEZgZJ7AYCzsW_Tj9-vtp0jJX396qWrtYn-ZkSq9-NtggNgxyb8CcH1QfojQd1GRHeA/exec",INIT="",EDIT=null,S=null,busy=false,P=null,lastPanel=null,armed={};
+window.MGS={$:$,load:load,editOrder:editOrder,packOrder:packOrder,packSvc:packSvc,upd:upd,submitStart:submitStart,submitOrder:submitOrder,submitFix:submitFix,submitAcc:submitAcc,otherColor:otherColor,openPanel:openPanel,closePanel:closePanel,bump:bump,askCancel:askCancel,arm:arm,fillFix:fillFix};
+/* ---------- упаковка: какую коробку взять и как уложить звенья (движок PackEngine) ---------- */
+const PK=(function(){
+
+// Packing engine v3.
+// Links are trapezoid prisms 30 mm thick (frames with full-height ribs: nothing nests inside them).
+// A smaller link fits inside the outline of any bigger one (aligned at the wide side), so a lane
+// (a row of links laid face to face) may hold mixed sizes; its cross-section is its biggest link.
+// The box is split into up to three regions, each packed as a 2D problem of lane cross-sections:
+//   main  — lanes along the long side (A), along the short side (B) or standing stacks (C);
+//   end   — the strip left at the end of shorter lanes, lanes across it;
+//   top   — the layer above the main rows, links lying flat in stacks.
+// Box frame: X along the long side (0..L), Y across (0..W), Z up (0..H). Bubble wrap runs along
+// the lane sides and under the bottom; the lane ends touch the walls.
+const PackEngine=(function(){
+const T=30.3, END=1, GAP=1, STEP=1, SUPPORT=40, MAXROW=6;
+function make(GEO){
+ const SZ=['6','8','10','12'].filter(s=>GEO[s]);const RANK={};SZ.forEach((s,i)=>RANK[s]=i);const RANK0=s=>RANK[s];
+ const SH={};const AREA={};
+ const norm=pts=>{const mx=Math.min(...pts.map(p=>p[0])),my=Math.min(...pts.map(p=>p[1]));return pts.map(p=>[p[0]-mx,p[1]-my])};
+ const rot=(pts,a)=>{const c=Math.cos(a),sn=Math.sin(a);return pts.map(([x,y])=>[x*c-y*sn,x*sn+y*c])};
+ const bb=pts=>({W:Math.max(...pts.map(p=>p[0]))-Math.min(...pts.map(p=>p[0])),D:Math.max(...pts.map(p=>p[1]))-Math.min(...pts.map(p=>p[1]))});
+ const inside=(pts,poly)=>{// convex poly, counter-clockwise or not: all points on the same side of every edge
+  let sg=0;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];for(const q of pts){const c=(b[0]-a[0])*(q[1]-a[1])-(b[1]-a[1])*(q[0]-a[0]);if(Math.abs(c)<1e-9)continue;const t=c>0?1:-1;if(!sg)sg=t;else if(t!==sg)return false}}return true};
+ const LEGA={};// rotation that puts a slanted side flat on the floor, if that is lower than standing
+ for(const s of SZ){const h=GEO[s].hull;let best=null;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i+1)%h.length];const ang=-Math.atan2(b[1]-a[1],b[0]-a[0]);let ang2=ang;let r=rot(h,ang);const ey=rot([a],ang)[0][1];const my=Math.min(...r.map(p=>p[1])),My=Math.max(...r.map(p=>p[1]));if(Math.abs(ey-My)<0.3){ang2=ang+Math.PI;r=rot(h,ang2)}else if(Math.abs(ey-my)>0.3)continue;const d=bb(r).D;if(!best||d<best.d)best={d,ang:ang2}}
+  if(best&&best.d<GEO[s].D-3)LEGA[s]=best.ang}
+ for(const s of SZ){const h=GEO[s].hull;let a=0;for(let i=0;i<h.length;i++){const p=h[i],q=h[(i+1)%h.length];a+=p[0]*q[1]-q[0]*p[1]}AREA[s]=Math.abs(a)/2}
+ for(const s of SZ){const g=GEO[s];SH[s]={u:{s,o:'u',W:g.W,D:g.D,pts:g.hull.map(p=>[p[0],p[1]])},d:{s,o:'d',W:g.W,D:g.D,pts:g.hull.map(p=>[g.W-p[0],g.D-p[1]])}};
+  if(LEGA[s]!==undefined){const L=norm(rot(g.hull,LEGA[s])),b=bb(L);SH[s].L={s,o:'L',W:b.W,D:b.D,pts:L};SH[s].R={s,o:'R',W:b.W,D:b.D,pts:L.map(p=>[b.W-p[0],b.D-p[1]])}}}
+ // a smaller link inside a bigger lane, in the bigger one's orientation: outline in the lane's frame
+ const INNER={};
+ for(const B of SZ)for(const S of SZ){if(RANK0(S)>RANK0(B))continue;for(const o of ['u','d','L','R']){const E=SH[B][o];if(!E)continue;let pts;
+   if(S===B)pts=E.pts;else if(o==='u'||o==='d'){const sh=SH[S][o],dx=(E.W-sh.W)/2,dy=o==='u'?E.D-sh.D-0.5:0.5;pts=sh.pts.map(p=>[p[0]+dx,p[1]+dy])}
+   else{let sp=norm(rot(GEO[S].hull,LEGA[B]));if(o==='R'){const b=bb(sp);sp=sp.map(p=>[b.W-p[0],b.D-p[1]])}const b=bb(sp);pts=null;
+    // flat side down in L (top in R), slide along it until it fits
+    const y0=o==='L'?0.5:E.D-b.D-0.5;for(let x=0;x<=E.W-b.W&&!pts;x+=0.5){const c=sp.map(p=>[p[0]+x,p[1]+y0]);if(inside(c,E.pts))pts=c}}
+   INNER[B+'|'+S+'|'+o]=pts}}
+
+ function xr(pts,y){let lo=Infinity,hi=-Infinity;const n=pts.length;for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];if(a[1]===b[1]){if(a[1]===y){lo=Math.min(lo,a[0],b[0]);hi=Math.max(hi,a[0],b[0])}continue}if((a[1]-y)*(b[1]-y)<=0){const x=a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]);if(x<lo)lo=x;if(x>hi)hi=x}}return lo<=hi?[lo,hi]:null}
+ // separation cache: shape ids 0..7, vertical offset in 0.5 mm steps
+ const SHL=[];for(const s of SZ)for(const o of ['u','d','L','R'])if(SH[s][o]){SH[s][o].id=SHL.length;SHL.push(SH[s][o])}
+ const sepM=new Map();
+ // minimal horizontal offset of B (raised zb) to the right of A (raised za), with a GAP of film in
+ // every direction. Right edge of a convex outline is concave in height, left edge convex, so the
+ // worst height is at a vertex or an end of the shared band: checking those is exact.
+ function sep(A,za,B,zb){const dz=Math.round((zb-za)*2);const k=(A.id*16+B.id)*4096+dz+2048;let d=sepM.get(k);if(d!==undefined)return d;
+  za=0;zb=dz/2;const y0=Math.max(za,zb)-GAP,y1=Math.min(za+A.D,zb+B.D)+GAP;d=-Infinity;
+  if(y1>=y0){const ys=[y0,y1];for(const q of A.pts){const y=za+q[1];if(y>y0&&y<y1)ys.push(y)}for(const q of B.pts){const y=zb+q[1];if(y>y0&&y<y1)ys.push(y)}
+   const cl=(v,D)=>v<0?0:v>D?D:v;
+   for(const y of ys){const ra=xr(A.pts,cl(y-za,A.D)),rb=xr(B.pts,cl(y-zb,B.D));if(ra&&rb)d=Math.max(d,ra[1]-rb[0]+GAP)}}
+  if(d===-Infinity)d=0;sepM.set(k,d);return d}
+ function evalRow(seq,dy){const n=seq.length,z=new Array(n),x=new Array(n);let W=0,H=0;
+  for(let i=0;i<n;i++){z[i]=(seq[i].o==='u'||seq[i].o==='R')?dy:0;let xi=0;for(let j=0;j<i;j++){const v=x[j]+sep(seq[j],z[j],seq[i],z[i]);if(v>xi)xi=v}x[i]=xi;if(xi+seq[i].W>W)W=xi+seq[i].W;if(z[i]+seq[i].D>H)H=z[i]+seq[i].D}
+  return {W,H,x,z}}
+ function perms(a){if(a.length<=1)return [a];const out=[],seen=new Set();for(let i=0;i<a.length;i++){if(seen.has(a[i]))continue;seen.add(a[i]);for(const p of perms(a.slice(0,i).concat(a.slice(i+1))))out.push([a[i]].concat(p))}return out}
+ const permM=new Map();const permsOf=a=>{const k=a.join(',');if(!permM.has(k))permM.set(k,perms(a));return permM.get(k)};
+ const sortD=a=>a.slice().sort((p,q)=>RANK[q]-RANK[p]);
+ const rowM=new Map();
+ // one herringbone row of cross-sections in width PW; in a standing plane the wide-up ones may be
+ // wedged up to half their height, on the floor any offset is fine. Width shrinks as they rise,
+ // so the lowest workable rise is found by bisection.
+ function bestRow(sizes,PW,grav){const sd=sortD(sizes);const key=sd.join(',')+'|'+PW.toFixed(1)+'|'+grav;if(rowM.has(key))return rowM.get(key);
+  const c=[];const seen=new Set();
+  const fams=[['d','u'],['u','d']];if(sd.every(s=>SH[s].L))fams.push(['L','R'],['R','L']);
+  for(const p of permsOf(sd))for(const fm of fams){
+   const seq=p.map((s,i)=>SH[s][fm[i%2]]);
+   const sig=seq.map(b=>b.id).join('.'),rsig=seq.map(b=>b.id).reverse().join('.');if(seen.has(rsig))continue;seen.add(sig);
+   const ups=seq.filter(b=>b.o==='u'||b.o==='R');const dyMax=ups.length?Math.floor((grav?0.5:1)*Math.min(...ups.map(b=>b.D))):0;
+   let r=evalRow(seq,dyMax);if(r.W>PW+1e-6)continue;let dy=dyMax;
+   if(dyMax>0){let lo=0,hi=dyMax;const r0=evalRow(seq,0);if(r0.W<=PW+1e-6){hi=0;r=r0}else{while(hi-lo>1){const mid=(lo+hi)>>1;const rm=evalRow(seq,mid);if(rm.W<=PW+1e-6)hi=mid;else lo=mid}r=evalRow(seq,hi)}dy=hi}
+   const sym=sig===rsig;const outerU=(seq[0].o==='u')+(seq.length>1&&seq[seq.length-1].o==='u');
+   c.push({W:r.W,H:r.H,x:r.x,z:r.z,dy,sym,outerU,seq:seq.map(b=>({s:b.s,o:b.o}))})}
+  let best=null;if(c.length){const h=Math.min(...c.map(r=>r.H));const pool=c.filter(r=>r.H<=h+4);pool.sort((a,b)=>(b.sym-a.sym)||(b.outerU-a.outerU)||(a.H-b.H)||(a.W-b.W));best=pool[0]}
+  rowM.set(key,best);return best}
+ const planeM=new Map(),tabM=new Map(),dpM=new Map();
+ const SZR=SZ.slice();// index → size, ascending
+ function rowFor(v,W,grav){const tk=W.toFixed(1)+'|'+grav;let tab=tabM.get(tk);if(!tab){tab=new Array(4096);tabM.set(tk,tab)}
+  const k=v[0]+8*(v[1]+8*(v[2]+8*v[3]));let r=tab[k];if(r!==undefined)return r;
+  const list=[];for(let i=3;i>=0;i--)for(let j=0;j<v[i];j++)list.push(SZR[i]);r=bestRow(list,W,grav);tab[k]=r;return r}
+ // rows of lane cross-sections stacked in a W×Hm plane; minimal total height (dynamic programming
+ // over the counts of each size; a row must span the width if another row rests on it)
+ function dp(cnt,W,Hm,grav){const dk=W.toFixed(1)+'|'+Hm.toFixed(1)+'|'+grav;let memo=dpM.get(dk);if(!memo){memo=new Map();dpM.set(dk,memo)}
+  const rec=c=>{const tot=c[0]+c[1]+c[2]+c[3];if(!tot)return {H:0,rows:[]};const key=c[0]+64*(c[1]+64*(c[2]+64*c[3]));if(memo.has(key))return memo.get(key);
+   let top=3;while(c[top]===0)top--;let best=null;const v=[0,0,0,0];
+   for(v[0]=0;v[0]<=Math.min(c[0],MAXROW);v[0]++)for(v[1]=0;v[1]<=Math.min(c[1],MAXROW-v[0]);v[1]++)for(v[2]=0;v[2]<=Math.min(c[2],MAXROW-v[0]-v[1]);v[2]++)for(v[3]=0;v[3]<=Math.min(c[3],MAXROW-v[0]-v[1]-v[2]);v[3]++){
+    if(v[top]<1)continue;const r=rowFor(v,W,grav);if(!r)break;
+    const left=[c[0]-v[0],c[1]-v[1],c[2]-v[2],c[3]-v[3]];const more=left[0]+left[1]+left[2]+left[3]>0;
+    if(grav&&more&&r.W<W-SUPPORT)continue;
+    const nx=rec(left);if(!nx)continue;const H=r.H+(nx.rows.length?GAP:0)+nx.H;if(H>Hm+1e-6)continue;
+    if(!best||H<best.H-0.01||(Math.abs(H-best.H)<0.01&&nx.rows.length+1<best.rows.length))best={H,rows:[r].concat(nx.rows)}}
+   memo.set(key,best);return best};
+  return rec(cnt)}
+ function packPlane(envs,PW,PH,grav){if(!envs.length)return {H:0,rows:[],tr:false};
+  const cnt=[0,0,0,0];envs.forEach(s=>cnt[RANK[s]]++);const kk=cnt.join(',')+'|'+PW.toFixed(1)+'|'+PH.toFixed(1)+'|'+grav;if(planeM.has(kk))return planeM.get(kk);
+  let res=dp(cnt,PW,PH,grav);if(res)res={...res,tr:false};
+  if(!res&&!grav){const t=dp(cnt,PH,PW,grav);if(t)res={...t,tr:true}}
+  planeM.set(kk,res);return res}
+ // links sorted big→small, filled into lanes of cap links; a lane's cross-section is its first link
+ function lanesOf(links,cap){const out=[];for(let i=0;i<links.length;i+=cap){const ch=links.slice(i,i+cap);const runs=[];for(const s of ch){if(runs.length&&runs[runs.length-1].s===s)runs[runs.length-1].n++;else runs.push({s,n:1})}out.push({env:ch[0],n:ch.length,runs})}return out}
+ // region description: plane PW×PH (u across, v up or along), lanes of laneLen mm
+ function fitRegion(links,R){if(!links.length)return {lanes:[],plane:{H:0,rows:[],tr:false}};const cap=Math.floor((R.laneLen-END)/T);if(cap<1||R.PW<40||R.PH<30)return null;
+  const lanes=lanesOf(links,cap);const P=packPlane(lanes.map(l=>l.env),R.PW,R.PH,R.grav);return P?{lanes,plane:P,cap}:null}
+ function maxPrefix(rest,R){let lo=0,hi=rest.length;while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(fitRegion(rest.slice(0,mid),R))lo=mid;else hi=mid-1}return lo}
+ let timedOut=false;
+ function plan(dims,order,opt,firstOnly){
+  const [a,b,h]=dims.map(v=>v*10);const L=Math.max(a,b),W=Math.min(a,b),H=h,p=opt.pad,top=opt.top||0;
+  const Hu=H-p-top;if(Hu<30||W-2*p<40)return null;
+  const links=sortD(SZ.flatMap(s=>Array(order[s]||0).fill(s)));if(!links.length)return null;const N=links.length;
+  // the best layouts found reach ~75% of the space; above 86% no layout of this kind exists
+  const need=links.reduce((a,s)=>a+AREA[s]*T,0),room=Math.max((W-2*p)*L,W*(L-2*p))*Hu;if(need>room*0.86)return null;
+  const t0=Date.now(),budget=opt.budget||4000;timedOut=false;
+  const sols=[];
+  const axes=opt.axes||['A','B','C'];
+  for(const ax of axes){
+   const M=ax==='A'?{ax,laneLen:L,PW:W-2*p,PH:Hu,grav:true}:ax==='B'?{ax,laneLen:W,PW:L-2*p,PH:Hu,grav:true}:{ax,laneLen:Hu,PW:W-2*p,PH:L,grav:false};
+   const cmax=Math.floor((M.laneLen-END)/T);if(cmax<1)continue;let found=false;
+   for(let m=cmax;m>=Math.max(1,cmax-5)&&!(found&&firstOnly);m--){
+    const Mm={...M,laneLen:m*T+END};
+    // which lane cross-sections to use: e[i] lanes of size i. Bigger lanes may take smaller links in
+    // their spare length; links that no lane takes are left for the end strip and the top layer.
+    const Nc=SZ.map(s=>order[s]||0);const g=[0,0,0,0];lanesOf(links,m).forEach(l=>g[RANK[l.env]]++);
+    const cands=[];const e=[0,0,0,0];
+    const assign=ev=>{const cap=[];const lanes=[];for(let i=3;i>=0;i--)for(let k=0;k<ev[i];k++)lanes.push({env:SZR[i],n:0,runs:[]});
+     const left=Nc.slice();for(const ln of lanes){for(let i=RANK[ln.env];i>=0&&ln.n<m;i--){const t=Math.min(left[i],m-ln.n);if(t>0){ln.runs.push({s:SZR[i],n:t});ln.n+=t;left[i]-=t}}}
+     return {lanes:lanes.filter(l=>l.n>0),left}};
+    const enumE=i=>{if(i<0){const r=assign(e);const nl=r.left.reduce((a,b)=>a+b,0);if(nl>N*0.7&&nl>4)return;const area=r.lanes.reduce((a,l)=>a+AREA[l.env],0);if(area>Mm.PW*Mm.PH*0.95)return;
+      cands.push({...r,nl,nlanes:r.lanes.length,ev:e.slice()});return}
+     for(let k=Math.max(0,g[i]-4);k<=g[i]+1;k++){e[i]=k;enumE(i-1)}};
+    enumE(3);
+    cands.sort((x,y)=>x.nl-y.nl||x.nlanes-y.nlanes);
+    const seenL=new Set();
+    for(const cd of cands){if(Date.now()-t0>budget){timedOut=true;break}const lk=cd.lanes.map(l=>l.env).join(',')+'|'+cd.left.join(',');if(seenL.has(lk))continue;seenL.add(lk);
+     const P=packPlane(cd.lanes.map(l=>l.env),Mm.PW,Mm.PH,Mm.grav);if(!P)continue;
+     const main={lanes:cd.lanes,plane:P,cap:m};const used=P.H;const rest=sortD(SZR.flatMap((s,i)=>Array(cd.left[i]).fill(s)));const K=N-rest.length;
+     // leftover regions: the strip after shorter lanes, and the layer above the main rows
+     const tries=[];
+     if(ax!=='C'){const endLen=M.laneLen-(m*T+END);const th=Hu-used-GAP;
+      const across=ax==='A'?W-2*p:W, along=ax==='A'?L:L-2*p;// usable footprint of the top layer
+      const end=endLen>=60?(ax==='A'?{kind:'end',ax:'B',laneLen:W-2*p,PW:endLen,PH:Hu,grav:true}:{kind:'end',ax:'A',laneLen:L-2*p,PW:endLen,PH:Hu,grav:true}):null;
+      const topShort=th>=T?{kind:'top',ax:'C',laneLen:th,PW:across,PH:ax==='A'?m*T+END:Math.min(along,m*T+END),grav:false}:null;
+      const topFull=th>=T?{kind:'top',ax:'C',laneLen:th,PW:across,PH:ax==='A'?L:along,grav:false}:null;
+      if(ax==='B'&&topShort){topShort.PW=m*T+END;topShort.PH=L-2*p;topFull.PW=W;topFull.PH=L-2*p}
+      if(end)tries.push([end]);if(topFull)tries.push([topFull]);if(end&&topShort){tries.push([end,topShort]);tries.push([topShort,end])}
+     }else{const th=Hu-(m*T+END);if(th>=60)tries.push([{kind:'top',ax:'A',laneLen:L,PW:W-2*p,PH:th,grav:true}])}
+     let done=null;
+     if(!rest.length)done=[];
+     else for(const tr of tries){
+      if(tr.length===1){const f=fitRegion(rest,tr[0]);if(f){done=[{R:tr[0],...f,links:rest}];break}continue}
+      const k1=maxPrefix(rest,tr[0]);if(k1===0||k1===rest.length)continue;const f2=fitRegion(rest.slice(k1),tr[1]);
+      if(f2){const f1=fitRegion(rest.slice(0,k1),tr[0]);done=[{R:tr[0],...f1,links:rest.slice(0,k1)},{R:tr[1],...f2,links:rest.slice(k1)}];break}}
+     if(done===null)continue;
+     const bricks=main.lanes.reduce((s,l)=>s+l.runs.length,0)+done.reduce((s,d)=>s+d.lanes.reduce((t,l)=>t+l.runs.length,0),0);
+     const score=done.length*2+(ax==='A'?0:ax==='B'?1:2)+bricks*0.5+main.lanes.length*0.1;
+     sols.push({dims:{L,W,H},pad:p,top,ax,m,main:{R:Mm,...main},extra:done,score,bricks,N});found=true;break}
+    if(found&&firstOnly)break}
+   if(found&&firstOnly)break}
+  if(!sols.length)return null;sols.sort((x,y)=>x.score-y.score);return sols[0]}
+ // explicit placement of every link: lanes from the plane rows, links along each lane.
+ // Each link: size, lane axis ('X','Y','Z'), its outline in the two other axes, and its span on the lane axis.
+ function placements(sol){const {L,W,H}=sol.dims,p=sol.pad;const out=[];const lanesOut=[];
+  const frame=(R,kind,ax)=>{// maps plane (u,v) and lane position t to box coordinates
+   if(kind==='main'&&ax==='A')return {axis:'X',t0:0,map:(u,v)=>[p+u,p+v]};// (Y,Z)
+   if(kind==='main'&&ax==='B')return {axis:'Y',t0:0,map:(u,v)=>[p+u,p+v]};// (X,Z)
+   if(kind==='main'&&ax==='C')return {axis:'Z',t0:p,map:(u,v)=>[v,p+u]};// (X,Y)
+   if(kind==='end'&&ax==='A')return {axis:'Y',t0:p,map:(u,v)=>[sol.m*T+END+u,p+v]};// (X,Z)
+   if(kind==='end'&&ax==='B')return {axis:'X',t0:p,map:(u,v)=>[sol.m*T+END+u,p+v]};// (Y,Z)
+   if(kind==='top'&&ax==='A')return {axis:'Z',t0:p+sol.main.plane.H+GAP,map:(u,v)=>[v,p+u]};// (X,Y)
+   if(kind==='top'&&ax==='B')return {axis:'Z',t0:p+sol.main.plane.H+GAP,map:(u,v)=>[p+v,u]};// (X,Y)
+   if(kind==='top'&&ax==='C')return {axis:'X',t0:0,map:(u,v)=>[p+u,p+sol.m*T+END+v]};// (Y,Z)
+  };
+  const regions=[{kind:'main',R:sol.main.R,f:sol.main}].concat(sol.extra.map(e=>({kind:e.R.kind,R:e.R,f:e})));
+  regions.forEach((rg,ri)=>{const fr=frame(rg.R,rg.kind,sol.ax);const P=rg.f.plane;const PW=P.tr?rg.R.PH:rg.R.PW;
+   const pool={};rg.f.lanes.forEach(l=>{(pool[l.env]=pool[l.env]||[]).push(l)});
+   let v0=0;P.rows.forEach((row,rowi)=>{const u0=(PW-row.W)/2;row.seq.forEach((b,j)=>{const lane=pool[b.s].shift();const env=SH[b.s][b.o];
+     const ou=u0+row.x[j],ov=v0+row.z[j];const tr=(u,v)=>P.tr?fr.map(v,u):fr.map(u,v);
+     const envPoly=env.pts.map(q=>tr(ou+q[0],ov+q[1]));
+     lanesOut.push({region:ri,kind:rg.kind,axis:fr.axis,row:rowi,pos:j,o:b.o,dy:row.z[j],env:b.s,runs:lane.runs,n:lane.n,poly:envPoly,t0:fr.t0,u:ou,v:ov});
+     let t=fr.t0+END/2;for(const r of lane.runs)for(let k=0;k<r.n;k++){const ip=INNER[b.s+'|'+r.s+'|'+b.o];
+      out.push({s:r.s,axis:fr.axis,region:ri,t:[t,t+30],poly:ip.map(q=>tr(ou+q[0],ov+q[1]))});t+=T}});
+    v0+=row.H+GAP})});
+  return {links:out,lanes:lanesOut}}
+ const fill=(order,dims,pad,top)=>{const [a,b,h]=dims.map(v=>v*10);const L=Math.max(a,b),W=Math.min(a,b);let v=0;for(const s of SZ)v+=(order[s]||0)*AREA[s]*T;return v/((W-2*pad)*L*(h*1-pad-(top||0)))};
+ return {plan,placements,INNER,LEGA,get timedOut(){return timedOut},packPlane,bestRow,lanesOf,fill,SH,AREA,T,END,GAP}}
+return make;
+})();
+
+
+const GEO={"6":{"W":81.1,"D":67.6,"hull":[[20.3,0.0],[18.1,0.8],[17.2,2.1],[0.4,54.5],[0.0,56.9],[0.3,59.2],[1.3,61.3],[2.9,63.1],[4.5,64.2],[8.8,65.2],[21.4,66.7],[37.7,67.6],[55.1,67.1],[64.8,66.2],[74.4,64.9],[78.3,63.1],[80.7,59.6],[80.9,55.3],[63.3,1.1],[62.2,0.2],[60.9,0.0]],"dx":68.0,"g":24.69},"8":{"W":89.9,"D":87.6,"hull":[[65.3,0.0],[23.2,0.2],[21.5,2.2],[0.2,74.0],[0.0,77.5],[0.7,79.7],[2.0,81.7],[3.9,83.2],[5.7,83.9],[16.0,85.6],[35.3,87.4],[48.3,87.6],[66.5,86.5],[83.7,84.0],[85.9,83.2],[88.0,81.4],[89.7,78.3],[89.7,74.3],[68.3,2.2],[67.5,0.8]],"dx":72.4,"g":28.69},"10":{"W":98.6,"D":107.5,"hull":[[28.8,0.0],[27.3,0.4],[26.3,1.3],[0.2,93.2],[0.0,96.8],[2.1,101.0],[5.9,103.2],[15.4,104.9],[34.9,107.1],[44.2,107.5],[63.4,107.1],[76.1,105.9],[92.7,103.2],[95.2,102.0],[97.2,100.1],[98.6,96.8],[98.4,93.2],[72.7,2.2],[71.7,0.6],[69.7,0.0]],"dx":77.0,"g":37.31},"12":{"W":107.4,"D":127.5,"hull":[[74.2,0.0],[31.8,0.3],[30.7,1.3],[0.3,112.4],[0.3,116.6],[1.5,119.1],[3.4,121.0],[5.9,122.2],[15.2,124.1],[25.8,125.8],[45.1,127.4],[61.6,127.5],[83.9,125.5],[101.7,122.2],[104.5,120.8],[106.3,118.8],[107.4,115.8],[107.3,112.4],[77.2,2.2],[76.0,0.5]],"dx":81.6,"g":41.67}};
+const E=PackEngine(GEO);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf1=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1});
+const nf0=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
+const cm=v=>nf1.format(v/10),cm0=v=>nf0.format(v/10);
+const pl=(n,f)=>{n=Math.abs(Math.round(n));const a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<10||b>=20)?1:2]};
+const ZV=['звено','звена','звеньев'],BR=['брикет','брикета','брикетов'],SHT='шт.';
+const N=v=>{const x=parseFloat(String(v==null?'':v).replace(',','.').replace(/\s/g,''));return isFinite(x)?x:0};
+const SIZES=['6','8','10','12'];
+const COL={'6':'#5b84b1','8':'#c78d5b','10':'#6f8f4e','12':'#a0607f'};
+let C={pad:4,top:0,mat:60,per:16};
+const optOf=(pad,budget)=>({pad,top:Math.max(0,N(C.top)),budget:budget||3000});
+const boxOk=b=>b.d.every(v=>N(v)>0);
+const boxVol=b=>b.d.reduce((a,v)=>a*N(v),1);
+const dimsOf=b=>b.d.map(N);
+const dimTxt=b=>b.d.map(v=>nf0.format(N(v))).join(' × ');
+const boxName=(b,i)=>'Коробка '+(b.n||i+1);
+function boxW(b){const [x,y,z]=b.d.map(N);return 2*(x*y+y*z+x*z)/1e4*0.55}
+function linksOf(items){const o={};items.forEach(it=>{const s=String(it.size);if(GEO[s])o[s]=(o[s]||0)+it.count*C.per});return o}
+function model(sol){const P=E.placements(sol);const lanes=P.lanes.map((l,i)=>({...l,links:[]}));
+ // attach links to lanes (placements emits them lane by lane in the same order)
+ let li=0,left=lanes.length?lanes[0].n:0;for(const k of P.links){while(left===0&&li<lanes.length-1){li++;left=lanes[li].n}lanes[li].links.push(k);left--}
+ for(const l of lanes){const ts=l.links.flatMap(k=>k.t);l.t0=Math.min(...ts);l.t1=Math.max(...ts)}
+ const kindOrder={main:0,end:1,top:2};lanes.sort((a,b)=>kindOrder[a.kind]-kindOrder[b.kind]||a.row-b.row||a.u-b.u);lanes.forEach((l,i)=>l.no=i+1);
+ return {lanes,links:P.links}}
+const OTHER={X:[1,2],Y:[0,2],Z:[0,1]},AXI={X:0,Y:1,Z:2};
+// project a lane on a view (h,v axes, d = viewing axis): true outline if the lane runs along d, otherwise a rectangle
+function proj(l,view){const [hA,vA,dA]=view;const o=OTHER[l.axis];
+ if(AXI[l.axis]===dA){return {poly:l.poly.map(q=>{const c=[0,0,0];c[o[0]]=q[0];c[o[1]]=q[1];return [c[hA],c[vA]]}),true:true}}
+ const lo=[0,0,0],hi=[0,0,0];lo[AXI[l.axis]]=l.t0;hi[AXI[l.axis]]=l.t1;
+ for(const j of [0,1]){const vals=l.poly.map(q=>q[j]);lo[o[j]]=Math.min(...vals);hi[o[j]]=Math.max(...vals)}
+ return {poly:[[lo[hA],lo[vA]],[hi[hA],lo[vA]],[hi[hA],hi[vA]],[lo[hA],hi[vA]]],true:false,lo,hi}}
+function laneDepth(l,dA){if(AXI[l.axis]===dA)return [l.t0,l.t1];const o=OTHER[l.axis];const j=o.indexOf(dA);const v=l.poly.map(q=>q[j]);return [Math.min(...v),Math.max(...v)]}
+
+// ---------- drawing ----------
+const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);let R=n>>16,G=n>>8&255,B=n&255;const t=f>0?255:0,k=Math.abs(f);R=Math.round(R+(t-R)*k);G=Math.round(G+(t-G)*k);B=Math.round(B+(t-B)*k);return '#'+((1<<24)+(R<<16)+(G<<8)+B).toString(16).slice(1)};
+const comp=l=>l.runs.map(r=>`${r.s}×${r.n}`).join('+');
+// view: [h axis, v axis, viewing axis, sign of the viewer on that axis (-1: viewer at 0)], flipV: v grows up
+function drawView(sol,M,view,title){const {L,W,H}=sol.dims;const ext=[L,W,H];const [hA,vA,dA,side]=view;const Wd=ext[hA],Hd=ext[vA];
+ const m=Math.max(Wd,Hd);const fs=Math.max(9,m/22),M0=fs*2.6;const Y=v=>Hd-v;
+ let g=`<defs><pattern id="bub${hA}${vA}${dA}" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="rgba(170,215,255,.16)"/><circle cx="3.5" cy="3.5" r="2.2" fill="none" stroke="rgba(200,230,255,.55)" stroke-width=".8"/></pattern></defs>`;
+ g+=`<rect x="0" y="0" width="${Wd}" height="${Hd}" fill="rgba(255,255,255,.025)"/>`;
+ // bubble wrap bands seen in this view
+ const p=sol.pad,bub=(sol.ax==='B'?[[[0,0,0],[p,W,H]],[[L-p,0,0],[L,W,H]]]:[[[0,0,0],[L,p,H]],[[0,W-p,0],[L,W,H]]]).concat([[[0,0,0],[L,W,p]]]);
+ if(p>0)for(const [lo,hi] of bub){if(hi[dA]-lo[dA]<ext[dA]-1)continue;g+=`<rect x="${lo[hA]}" y="${Y(hi[vA])}" width="${hi[hA]-lo[hA]}" height="${hi[vA]-lo[vA]}" fill="url(#bub${hA}${vA}${dA})"/>`}
+ const open=vA===2;// the open top of the box
+ g+=open?`<path d="M-2 0V${Hd+2}H${Wd+2}V0" fill="none" stroke="#b07a45" stroke-width="4" stroke-linejoin="round"/>`:`<rect x="-2" y="-2" width="${Wd+4}" height="${Hd+4}" fill="none" stroke="#b07a45" stroke-width="4" rx="2"/>`;
+ // far to near
+ const items=M.lanes.map(l=>{const d=laneDepth(l,dA);return {l,pr:proj(l,view),near:side>0?d[1]:-d[0]}}).sort((a,b)=>a.near-b.near);
+ const labels=[];
+ for(const it of items){const l=it.l,col=COL[l.env];const pts=it.pr.poly.map(q=>[q[0],Y(q[1])]);const top=l.kind==='top';
+  // each brick of a mixed row in its own colour: seen from the side or above as separate pieces,
+  // seen from the end the smaller one is hidden behind the bigger, so its outline is dashed inside
+  const runs=[];for(const k of l.links){const last=runs[runs.length-1];if(last&&last.s===k.s){last.t1=k.t[1];last.n++}else runs.push({s:k.s,poly:k.poly,t0:k.t[0],t1:k.t[1],n:1})}
+  if(it.pr.true||runs.length===1){g+=`<polygon points="${pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="${col}" fill-opacity="${top?.55:.88}" stroke="${shade(col,.45)}" stroke-width="${it.pr.true?1.6:1.2}" stroke-linejoin="round"${top?' stroke-dasharray="5 3"':''}/>`;
+   if(it.pr.true)for(const r of runs.slice(1)){const rp=proj({axis:l.axis,poly:r.poly,t0:r.t0,t1:r.t1},view).poly.map(q=>[q[0],Y(q[1])]);g+=`<polygon points="${rp.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="${COL[r.s]}" fill-opacity=".35" stroke="${shade(COL[r.s],.5)}" stroke-width="1.4" stroke-dasharray="4 3"/>`}}
+  else for(const r of runs){const rp=proj({axis:l.axis,poly:r.poly,t0:r.t0,t1:r.t1},view).poly.map(q=>[q[0],Y(q[1])]);const rc=COL[r.s];
+   g+=`<polygon points="${rp.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="${rc}" fill-opacity="${top?.55:.9}" stroke="${shade(rc,.45)}" stroke-width="1.2" stroke-linejoin="round"/>`}
+  // link joints on side views
+  if(!it.pr.true&&l.links.length>1){const along=AXI[l.axis];if(along===hA||along===vA){let t=l.t0;for(const k of l.links.slice(0,-1)){t=k.t[1]+0.15;const brk=l.links.indexOf(k)+1<l.links.length&&l.links[l.links.indexOf(k)+1].s!==k.s;
+     const [lo,hi]=[it.pr.lo,it.pr.hi];if(along===hA)g+=`<line x1="${t.toFixed(1)}" x2="${t.toFixed(1)}" y1="${Y(hi[vA]).toFixed(1)}" y2="${Y(lo[vA]).toFixed(1)}" stroke="rgba(10,8,7,${brk?.9:.25})" stroke-width="${brk?2.4:.8}"/>`;
+     else g+=`<line y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}" x1="${lo[hA].toFixed(1)}" x2="${hi[hA].toFixed(1)}" stroke="rgba(10,8,7,${brk?.9:.25})" stroke-width="${brk?2.4:.8}"/>`}}}
+  const cx=pts.reduce((a,q)=>a+q[0],0)/pts.length,cy=pts.reduce((a,q)=>a+q[1],0)/pts.length;
+  const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);const w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);
+  labels.push({l,cx,cy,w,h,true:it.pr.true,near:it.near,pts})}
+ // a label is drawn where its lane is visible: skip lanes mostly hidden behind nearer ones
+ const hidden=(a)=>labels.some(b=>b!==a&&b.near>a.near+0.5&&Math.abs(b.cx-a.cx)<b.w*0.45&&Math.abs(b.cy-a.cy)<b.h*0.45);
+ for(const a of labels){if(hidden(a))continue;const rotate=!a.true&&a.h>a.w*1.6;const t=comp(a.l);
+  const r=Math.min(fs*.78,Math.min(a.w,a.h)*.3);
+  g+=`<g${rotate?` transform="rotate(-90 ${a.cx.toFixed(1)} ${a.cy.toFixed(1)})"`:''}><circle cx="${(a.cx).toFixed(1)}" cy="${(a.cy-fs*.55).toFixed(1)}" r="${r.toFixed(1)}" fill="#4a3424" stroke="#fbf6ee" stroke-width="1"/><text class="pk-badge" x="${a.cx.toFixed(1)}" y="${(a.cy-fs*.55).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${(r*1.15).toFixed(1)}">${a.l.no}</text><text x="${a.cx.toFixed(1)}" y="${(a.cy+fs*.75).toFixed(1)}" text-anchor="middle" font-size="${(fs*.82).toFixed(1)}" stroke-width="${(fs*.24).toFixed(1)}">${esc(t)}</text></g>`;
+  if(a.true&&a.l.kind!=='top'&&a.l.dy>=4&&(a.l.o==='u'||a.l.o==='R')&&vA===2){const by=Math.max(...a.pts.map(q=>q[1]));const bx=a.pts.filter(q=>q[1]>by-3).reduce((s,q,_,A)=>s+q[0]/A.length,0);const base=Y(sol.pad+laneBase(a.l));
+   g+=`<line x1="${bx.toFixed(1)}" y1="${base.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${(by+1).toFixed(1)}" stroke="var(--car)" stroke-width="1.4" stroke-dasharray="3 2"/><text x="${bx.toFixed(1)}" y="${(base-fs*.3).toFixed(1)}" text-anchor="middle" font-size="${(fs*.78).toFixed(1)}" stroke-width="${(fs*.22).toFixed(1)}" style="fill:var(--car)">↑${cm(a.l.dy)}</text>`}}
+ const names=['','',''];names[0]=cm0(L)+' см';names[1]=cm0(W)+' см';names[2]=cm0(H)+' см';
+ g+=`<text class="pk-dim" x="${Wd/2}" y="${Hd+fs*1.9}" text-anchor="middle" font-size="${fs}">${names[hA]}</text><text class="pk-dim" x="${Wd+fs*.8}" y="${Hd/2}" font-size="${fs}" dominant-baseline="middle">${names[vA]}</text>`;
+ return `<svg viewBox="${-M0*.35} ${-M0*.35} ${Wd+M0*1.9} ${Hd+M0*1.25}" role="img" aria-label="${esc(title)}">${g}</svg>`}
+function laneBase(l){// height of the bottom of the row this lane stands in, above the bubble
+ return l.v-l.dy}
+
+// ---------- steps ----------
+const chip=(s,t)=>`<span class="pk-chip"><i style="background:${COL[s]}"></i>${esc(t)}</span>`;
+const ln=n=>`<span class="pk-ln">${n}</span>`;
+const brickTxt=l=>l.runs.map(r=>chip(r.s,`${r.s} см ×${r.n}`)).join(' + ');
+function how(l,grav){if(!grav)return '';const up=(l.o==='u'||l.o==='R')&&l.dy>=4?`, вклинить: встанет примерно на ${cm(l.dy)} см выше ${l.row===0?'дна':'нижнего ряда'}`:'';
+ return l.o==='d'?'широкой стороной вниз':l.o==='u'?'широкой стороной вверх'+up:l.o==='L'?'на боку, скосом вниз':'на боку, скосом вверх'+up}
+function steps(sol,M,b){const out=[];const {L,W,H}=sol.dims;const Lc=cm0(L),Wc=cm0(W);
+ out.push({t:'Пупырка',p:sol.ax==='B'?`По дну и по двум коротким стенкам (${Wc} см). Брикеты лягут поперёк и упрутся торцами в длинные стенки, там пупырка не нужна.`:`Буквой П: по дну и по двум длинным стенкам (${Lc} см). На торцах (${Wc} см) пупырка не нужна${sol.ax==='C'?'':', туда упрутся торцы брикетов'}.`});
+ const multi=M.lanes.filter(l=>l.runs.length>1);
+ out.push({t:'Брикеты',p:`Каждый брикет — стопка звеньев одного размера, обмотанная плёнкой. ${multi.length?'Если в ряду два брикета, они лежат друг за другом вплотную, малый внутри контура большого, широкими сторонами в одну сторону.':''}`});
+ const groups={main:[],end:[],top:[]};M.lanes.forEach(l=>groups[l.kind].push(l));
+ const mainGrav=sol.ax!=='C';
+ if(mainGrav){const rows=[...new Set(groups.main.map(l=>l.row))];
+  rows.forEach(r=>{const ls=groups.main.filter(l=>l.row===r).sort((a,b)=>a.u-b.u);
+   out.push({t:`Ряд ${r+1}: ${sol.ax==='A'?`вдоль стороны ${Lc} см`:`поперёк, вдоль стороны ${Wc} см`}`,html:true,p:(r>0?'Поверх нижнего ряда. ':'')+(ls.length>1?'Слева направо:<br>':'')+ls.map(l=>`${ln(l.no)}${brickTxt(l)} ${how(l,true)}`).join(';<br>')+'.'+(r===0?` Торцами вплотную к ${sol.ax==='A'?'ближнему торцу':'длинной стенке'}.`:'')})})}
+ else out.push({t:'Стопки на дне',html:true,p:`Звенья лежат плашмя стопками, как с принтера; стопки стоят ёлочкой, как на виде сверху: ${groups.main.map(l=>`${ln(l.no)}${brickTxt(l)}`).join('; ')}.`});
+ if(groups.end.length)out.push({t:sol.ax==='A'?'У дальнего торца, поперёк':'У дальней длинной стенки, вдоль',html:true,p:groups.end.sort((a,b)=>a.row-b.row||a.u-b.u).map(l=>`${ln(l.no)}${brickTxt(l)} ${how(l,true)}`).join(';<br>')+'.'});
+ if(groups.top.length){const flat=groups.top[0].axis==='Z';
+  if(flat){const singles={},stacks=[];groups.top.forEach(l=>{if(l.n===1){(singles[l.runs[0].s]=singles[l.runs[0].s]||[]).push(l.no)}else stacks.push(l)});
+   const parts=Object.keys(singles).map(s=>`${singles[s].map(ln).join('')}${chip(s,`${singles[s].length} ${SHT} ${s} см`)} по одному`).concat(stacks.map(l=>`${ln(l.no)}стопка ${brickTxt(l)}`));
+   out.push({t:'Сверху плашмя',html:true,p:parts.join(';<br>')+'. Раскладка — как на виде сверху; одиночные звенья можно без плёнки.'})}
+  else out.push({t:'Сверху вдоль длинной стороны',html:true,p:groups.top.map(l=>`${ln(l.no)}${brickTxt(l)} ${how(l,true)}`).join(';<br>')+'.'})}
+ const zMax=Math.max(...M.links.map(k=>k.axis==='Z'?k.t[1]:Math.max(...k.poly.map(q=>q[1]))));const free=H-N(C.top)-zMax;
+ out.push({t:'Закрыть',p:free>12?`Сверху остаётся около ${cm(free)} см — заполните пупыркой, чтобы ничего не болталось.`:'Места сверху почти нет: коробка закрывается впритык.'});
+ return out}
+
+// ---------- подбор коробки: по одной, между кадрами, чтобы экран не замирал ----------
+let gen=0,vTab=0;const memo=new Map();
+function solveAll(boxes,links,done,progress){const pad=Math.max(0,N(C.pad));
+ const idx=boxes.map((b,i)=>i).filter(i=>boxOk(boxes[i])).sort((a,b)=>boxVol(boxes[a])-boxVol(boxes[b]));
+ const st={};let best=null,k=0;const my=gen;
+ const step=()=>{if(my!==gen)return;if(k>=idx.length){finish();return}const i=idx[k++];progress&&progress(k,idx.length);
+  const fill=E.fill(links,dimsOf(boxes[i]),pad,N(C.top));
+  if(!best){const r=E.plan(dimsOf(boxes[i]),links,optOf(pad),true);st[i]={fit:!!r,fill};if(r)best={i}}
+  else st[i]={fit:true,fill};
+  if(best){finish();return}
+  setTimeout(step,0)};
+ const finish=()=>{if(my!==gen)return;if(best)best.r=E.plan(dimsOf(boxes[best.i]),links,optOf(pad,2500),false)||E.plan(dimsOf(boxes[best.i]),links,optOf(pad),true);done({best,st})};
+ setTimeout(step,0)}
+function splitTwo(boxes,items){const cnt=SIZES.map(s=>items.filter(it=>String(it.size)===s).reduce((a,it)=>a+it.count,0));const tot=cnt.reduce((a,b)=>a+b,0);if(tot<2||cnt.reduce((a,b)=>a*(b+1),1)>40)return null;
+ const pad=Math.max(0,N(C.pad));const idx=boxes.map((b,i)=>i).filter(i=>boxOk(boxes[i])).sort((a,b)=>boxVol(boxes[a])-boxVol(boxes[b]));
+ const first=o=>{for(const i of idx)if(E.plan(dimsOf(boxes[i]),o,optOf(pad,800),true))return i;return -1};
+ let best=null;const a=[0,0,0,0];
+ const rec=k=>{if(k===4){const na=a.reduce((x,y)=>x+y,0);if(!na||na===tot)return;const A={},B={};SIZES.forEach((s,j)=>{if(a[j])A[s]=a[j]*C.per;if(cnt[j]-a[j])B[s]=(cnt[j]-a[j])*C.per});
+   const ia=first(A);if(ia<0)return;const ib=first(B);if(ib<0)return;const v=boxVol(boxes[ia])+boxVol(boxes[ib]);if(!best||v<best.v)best={v,ia,ib,a:[...a],cnt};return}
+  for(let x=0;x<=cnt[k];x++){a[k]=x;rec(k+1)}};
+ rec(0);return best}
+const twoTxt=(t,first)=>SIZES.map((s,j)=>{const n=first?t.a[j]:t.cnt[j]-t.a[j];return n?`${s} см ×${n}`:''}).filter(Boolean).join(', ');
+function grams(links){return Object.keys(links).reduce((a,s)=>a+links[s]*GEO[s].g,0)}
+function show(el,R,links,svc){const boxes=svc.boxes;const g=grams(links);
+ if(!R.best||!R.best.r){el.innerHTML=`<div class="pk-head"><p class="pk-eyebrow">${esc(svc.name)}</p><h3 class="pk-h">Ни в одну коробку не влезает</h3><p class="pk-lead">Даже в самую большую с пупыркой ${esc(C.pad)} мм.</p></div><div id="pkTwo" class="hint">Ищу, как разделить на две посылки…</div>`;
+  setTimeout(()=>{const t=splitTwo(boxes,R.items);const s=document.getElementById('pkTwo');if(!s)return;s.outerHTML=t?`<div class="pk-alt"><b>Две посылки:</b> ${esc(boxName(boxes[t.ia],t.ia))} (${esc(dimTxt(boxes[t.ia]))} см) — ${esc(twoTxt(t,true))}; ${esc(boxName(boxes[t.ib],t.ib))} (${esc(dimTxt(boxes[t.ib]))} см) — ${esc(twoTxt(t,false))}.</div>`:'<div class="pk-alt">И двумя посылками не выходит. Добавьте коробку побольше в лист «Упаковка».</div>'},30);return}
+ const {i,r}=R.best,b=boxes[i];const M=model(r);
+ const vol=boxVol(b),volW=vol/Math.max(1,N(svc.div)),realW=(g+N(C.mat))/1000+boxW(b);const fill=R.st[i].fill;
+ const nBr=M.lanes.reduce((a,l)=>a+l.runs.length,0);
+ const views=r.ax==='A'?[['С торца',[1,2,0,-1]],['Сверху',[1,0,2,1]]]:r.ax==='B'?[['Сбоку',[0,2,1,-1]],['Сверху',[1,0,2,1]]]:[['Сверху',[1,0,2,1]],['Сбоку',[0,2,1,-1]]];
+ if(vTab>1)vTab=0;
+ el.innerHTML=`<div class="pk-head"><p class="pk-eyebrow">${esc(svc.name)}</p><h3 class="pk-h">${esc(boxName(b,i))} · <span class="nw">${esc(dimTxt(b))} см</span></h3><p class="pk-lead">Самая маленькая из коробок, куда всё влезает. Звенья займут ${Math.round(fill*100)}% места внутри.</p><div class="pk-fill"><i style="width:${Math.min(100,Math.round(fill*100))}%"></i></div></div>
+ <div class="pk-figs"><div class="pk-fg"><span>Вес посылки ≈</span><b>${nf1.format(realW)} кг</b></div><div class="pk-fg"><span>Объёмный вес</span><b>${nf1.format(volW)} кг</b></div><div class="pk-fg"><span>Платный вес</span><b class="pk-acc">${nf1.format(Math.max(realW,volW))} кг</b></div><div class="pk-fg"><span>Брикетов</span><b>${nBr}</b></div></div>
+ <div class="pk-vtabs">${views.map(([t],k)=>`<button type="button" data-vt="${k}" aria-selected="${k===vTab}">${t}</button>`).join('')}</div>
+ <div class="pk-views" data-v="${vTab}">${views.map(([t,v])=>`<figure class="pk-view">${drawView(r,M,v,t)}</figure>`).join('')}</div>
+ <ol class="pk-steps">${steps(r,M,b).map((st,k)=>`<li><span class="pk-no">${k+1}</span><div><b>${esc(st.t)}</b><p>${st.html?st.p:esc(st.p)}</p></div></li>`).join('')}</ol>
+ <p class="hint">Номера в кружках на схеме совпадают с номерами в шагах. Укладка проверена по 3D-контурам звеньев.</p>`}
+document.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target.closest('[data-vt]'):null;if(!t)return;vTab=+t.getAttribute('data-vt');const v=document.querySelector('.pk-views');if(v)v.setAttribute('data-v',vTab);document.querySelectorAll('.pk-vtabs button').forEach(x=>x.setAttribute('aria-selected',String(x===t)))});
+function run(el,items,svc){const links=linksOf(items);if(!Object.keys(links).length){el.innerHTML='<div class="hint">В заказе нет звеньев.</div>';return}
+ const key=JSON.stringify([links,C.pad,C.top,C.mat,svc.boxes,svc.div]);++gen;
+ if(memo.has(key)){show(el,memo.get(key),links,svc);return}
+ el.innerHTML='<div class="pk-wait"><span class="spin"></span>Подбираю коробку…</div>';
+ solveAll(svc.boxes,links,R=>{R.items=items;memo.set(key,R);if(el.isConnected)show(el,R,links,svc)},(k,n)=>{const w=el.querySelector('.pk-wait');if(w)w.innerHTML='<span class="spin"></span>Проверяю коробку '+k+' из '+n+'…'})}
+function cancel(){gen++}
+function setCfg(c,per){C={pad:N(c&&c.pad!=null?c.pad:4),top:N(c&&c.top),mat:N(c&&c.mat!=null?c.mat:60),per:per||16}}
+return {run,cancel,setCfg,grams,linksOf};
+})();
+
+var VER="11",KEY=(new URLSearchParams(location.search).get("k")||""),API="https://script.google.com/macros/s/AKfycbznEZgZJ7AYCzsW_Tj9-vtp0jJX396qWrtYn-ZkSq9-NtggNgxyb8CcH1QfojQd1GRHeA/exec",INIT="",EDIT=null,PACKO=null,S=null,busy=false,P=null,lastPanel=null,armed={};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function main(){return S.colors[0]}
@@ -188,6 +555,7 @@ function orderCard(o){
  var h='<div class="ord"><div class="ord-h"><b>№'+o.id+" · "+esc(o.city)+"</b>"+tag+"</div>";
  if(o.color!=main())h+='<div class="ocol">Цвет: <b>'+esc(lc(o.color))+"</b></div>";
  h+='<div class="oitems">'+rows+"</div>";
+ if(S.pack&&S.pack.svcs&&S.pack.svcs.length)h+='<button class="pkbtn" onclick="MGS.packOrder('+o.id+')"><span>📦 Схема упаковки</span><span>›</span></button>';
  if(o.comment)h+='<div class="mu cm">«'+esc(o.comment)+'»</div>';
  h+='<div class="mu">принял(а) '+esc(o.by||"—")+" · "+dm(o.created)+"</div>";
  h+='<div class="ord-b"><button class="sm ok" onclick="MGS.arm(this,\'ship\','+o.id+')">Отправлен</button><button class="sm gh2" onclick="MGS.editOrder('+o.id+')">Изменить</button><button class="sm gh" onclick="MGS.arm(this,\'cancel\','+o.id+')">Отменить</button></div></div>';
@@ -222,7 +590,8 @@ function colorVal(){var e=$("col");return e&&e.value.trim()?e.value.trim():main(
 function findCol(w){w=norm(w).replace(/[^a-zа-я]/g,"");if(!w)return main();for(var i=0;i<S.colors.length;i++){var n=norm(S.colors[i]);if(n.indexOf(w)==0||(w.length>=3&&w.indexOf(n.slice(0,4))==0))return S.colors[i]}return null}
 function head(t){return'<div class="panel-h"><h2>'+t+'</h2><button class="x" onclick="MGS.closePanel()">Закрыть</button></div>'}
 function openPanel(t,keep){P=t;lastPanel=t;var h="",s=S;cancelArmed=false;
- if(t=="order"){h+=head('<span id="ordTitle">Новый заказ</span>');
+ if(t=="pack"){h+=head("Упаковка заказа №"+PACKO.id)+packBody()}
+ else if(t=="order"){h+=head('<span id="ordTitle">Новый заказ</span>');
   h+='<div class="line"><label class="lbl" for="city">Город</label><input id="city" class="wide" placeholder="например, Казань" autocomplete="off" oninput="MGS.upd()"></div>';
   h+='<div class="hint">Сколько комплектов (по '+s.setSize+" шт):</div>";
   s.sizes.forEach(function(z){h+='<div class="row"><span class="sz">'+z.size+" см</span>"+stepper("o"+z.size,0)+'<span class="sets" id="fr'+z.size+'"></span></div>'});
@@ -239,8 +608,16 @@ function openPanel(t,keep){P=t;lastPanel=t;var h="",s=S;cancelArmed=false;
   s.sizes.forEach(function(z){h+='<div class="row"><span class="sz">'+z.size+" см</span>"+stepper("f"+z.size,z.qty[main()]||0)+'<span class="sets">шт</span></div>'});
   h+='<div class="hint">Это фактическое количество звеньев на полке, резерв заказов сюда не входит.</div><button id="go" class="big" onclick="MGS.submitFix()">Сохранить</button>'}
  $("panel").innerHTML=h;$("panel").className="card";$("main").className="hidden";upd();window.scrollTo(0,0);tgBack(true);
+ if(t=="pack"){PK.setCfg(S.pack,S.setSize);PK.run($("pkRes"),PACKO.items,S.pack.svcs[svcIdx()])}
  if(t=="order"&&!keep)setTimeout(function(){try{$("city").focus()}catch(e){}},50)}
-function closePanel(){$("panel").className="card hidden";$("main").className="";P=null;EDIT=null;tgBack(false)}
+function closePanel(){$("panel").className="card hidden";$("main").className="";P=null;EDIT=null;PACKO=null;try{PK.cancel()}catch(e){}tgBack(false)}
+var SVCI=null;function svcIdx(){var n=S.pack.svcs.length;if(SVCI==null){SVCI=0;try{SVCI=parseInt(localStorage.getItem("mg_svc"),10)||0}catch(e){}}return SVCI>=0&&SVCI<n?SVCI:0}
+function packOrder(id){var o=S.orders.filter(function(x){return x.id==id})[0];if(!o)return;PACKO=o;openPanel("pack")}
+function packSvc(i){SVCI=i;try{localStorage.setItem("mg_svc",String(i))}catch(e){}if(P=="pack"&&PACKO)openPanel("pack")}
+function packBody(){var o=PACKO,si=svcIdx(),h="";
+ h+='<div class="hint">'+esc(o.city)+" · "+o.items.map(function(i){return i.size+" см ×"+i.count}).join(", ")+(o.color!=main()?" · "+esc(lc(o.color)):"")+"</div>";
+ if(S.pack.svcs.length>1)h+='<div class="pk-svc">'+S.pack.svcs.map(function(v,i){return'<button type="button" aria-pressed="'+(i==si)+'" onclick="MGS.packSvc('+i+')">'+esc(v.name)+"</button>"}).join("")+"</div>";
+ return h+'<div id="pkRes"></div>'}
 function editOrder(id){var o=S.orders.filter(function(x){return x.id==id})[0];if(!o)return;openPanel("order");EDIT=o;fillEdit()}
 function fillEdit(){var o=EDIT;$("ordTitle").textContent="Изменить заказ №"+o.id;$("city").value=o.city;$("cmt").value=o.comment||"";
  o.items.forEach(function(i){if($("o"+i.size))$("o"+i.size).value=i.count});
