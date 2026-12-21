@@ -61,9 +61,17 @@ h2:before{content:"";width:12px;height:7px;border-radius:7px 0;background:var(--
 .tag.ok{color:var(--ok)}.tag.w{color:var(--warn)}
 .ord .it{margin-top:3px}.ord .mu{color:var(--mu);font-size:14px;margin-top:3px;overflow-wrap:anywhere}.ord .cm{font-style:italic}
 .ord .sh{color:var(--warn)}
+.oitems{margin-top:9px;background:var(--soft);border-radius:14px;padding:2px 14px}
+.oi{display:grid;grid-template-columns:64px 1fr auto;align-items:baseline;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.oi:first-child{border-top:0}
+.oi-s{font-weight:700;font-size:17px}
+.oi-n{font-size:15px;color:var(--tx)}.oi-n b{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:700;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;margin-right:2px}
+.oi-p{color:var(--mu);font-size:14px;text-align:right;white-space:nowrap}.oi-p.w{color:var(--warn);font-weight:700}
+.oi.tot .oi-s,.oi.tot .oi-n{color:var(--mu);font-weight:600}.oi.tot .oi-n b{font-size:18px;color:var(--mu)}
+.ocol{display:inline-block;margin-top:7px;padding:3px 10px;border-radius:999px;border:1px solid var(--warn);color:var(--warn);font-size:14px}
 .ord-b{display:flex;gap:8px;margin-top:10px}
 .sm{flex:1;border:0;border-radius:12px;padding:10px 8px;font:inherit;font-size:15px;font-weight:600}
-.sm.ok{background:var(--ok);color:var(--oktx)}.sm.gh{background:transparent;border:1px solid var(--line);color:var(--mu)}
+.sm.ok{background:var(--ok);color:var(--oktx);flex:1.3}.sm.gh2{background:var(--soft);color:var(--tx)}.sm.gh{background:transparent;border:1px solid var(--line);color:var(--mu)}
 .job{font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:600}.eta{color:var(--mu);margin-top:4px}
 .panel-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .x{border:0;background:none;color:var(--car);font:inherit;font-size:15px;font-weight:600}
@@ -103,8 +111,8 @@ a.lnk{color:var(--car);text-decoration:none;font-weight:600}
 <div id="toast"></div><div id="bar"></div>
 <script>
 (function(){
-window.MGS={$:$,load:load,upd:upd,submitStart:submitStart,submitOrder:submitOrder,submitFix:submitFix,submitAcc:submitAcc,otherColor:otherColor,openPanel:openPanel,closePanel:closePanel,bump:bump,askCancel:askCancel,arm:arm,fillFix:fillFix};
-var VER="8",KEY=(new URLSearchParams(location.search).get("k")||""),API="https://script.google.com/macros/s/AKfycbznEZgZJ7AYCzsW_Tj9-vtp0jJX396qWrtYn-ZkSq9-NtggNgxyb8CcH1QfojQd1GRHeA/exec",INIT="",S=null,busy=false,P=null,lastPanel=null,armed={};
+window.MGS={$:$,load:load,editOrder:editOrder,upd:upd,submitStart:submitStart,submitOrder:submitOrder,submitFix:submitFix,submitAcc:submitAcc,otherColor:otherColor,openPanel:openPanel,closePanel:closePanel,bump:bump,askCancel:askCancel,arm:arm,fillFix:fillFix};
+var VER="10",KEY=(new URLSearchParams(location.search).get("k")||""),API="https://script.google.com/macros/s/AKfycbznEZgZJ7AYCzsW_Tj9-vtp0jJX396qWrtYn-ZkSq9-NtggNgxyb8CcH1QfojQd1GRHeA/exec",INIT="",EDIT=null,S=null,busy=false,P=null,lastPanel=null,armed={};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function main(){return S.colors[0]}
@@ -112,6 +120,7 @@ function lc(s){return String(s).toLowerCase()}
 function hm(ms){var d=new Date(ms);return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
 function dm(ms){if(!ms)return"";var d=new Date(ms);return("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)}
 function dur(min){var h=Math.floor(min/60),m=Math.round(min%60);return(h?h+" ч ":"")+m+" мин"}
+function komp(n){var a=n%100,b=n%10;return a>10&&a<20?"комплектов":b==1?"комплект":b>1&&b<5?"комплекта":"комплектов"}
 function pct(a,b){return String(Math.round(a/b*1000)/10).replace(".",",")+"%"}
 function toast(t,hold){var e=$("toast");e.textContent=t;e.className="on";clearTimeout(e._t);if(!hold)e._t=setTimeout(function(){e.className=""},t.length>60?5000:2800)}
 function norm(s){return lc(s).replace(/ё/g,"е").trim()}
@@ -172,12 +181,16 @@ function render(){if(!S)return;var h="";
  $("main").innerHTML=h;armed={}}
 function orderCard(o){
  var tag=o.short.length?'<span class="tag w"><i></i>ждёт печати</span>':'<span class="tag ok"><i></i>всё есть</span>';
- var it=o.items.map(function(i){return i.size+" см × "+i.count}).join(", ")+" компл."+(o.color!=main()?" · "+esc(lc(o.color)):"");
- var h='<div class="ord"><div class="ord-h"><b>№'+o.id+" · "+esc(o.city)+"</b>"+tag+'</div><div class="it">'+it+"</div>";
- if(o.short.length)h+='<div class="mu sh">Не хватает: '+o.short.map(function(x){return x.size+" см — "+x.pieces+" шт"}).join(", ")+"</div>";
+ var miss={},tot=0;o.short.forEach(function(x){miss[x.size]=x.pieces});
+ var rows=o.items.map(function(i){tot+=i.count;var m=miss[i.size];
+  return'<div class="oi"><span class="oi-s">'+i.size+' см</span><span class="oi-n"><b>'+i.count+"</b> "+komp(i.count)+'</span><span class="oi-p'+(m?" w":"")+'">'+(m?"допечатать "+m+" шт":i.count*S.setSize+" шт")+"</span></div>"}).join("");
+ if(o.items.length>1)rows+='<div class="oi tot"><span class="oi-s">Итого</span><span class="oi-n"><b>'+tot+"</b> "+komp(tot)+'</span><span class="oi-p">'+tot*S.setSize+" шт</span></div>";
+ var h='<div class="ord"><div class="ord-h"><b>№'+o.id+" · "+esc(o.city)+"</b>"+tag+"</div>";
+ if(o.color!=main())h+='<div class="ocol">Цвет: <b>'+esc(lc(o.color))+"</b></div>";
+ h+='<div class="oitems">'+rows+"</div>";
  if(o.comment)h+='<div class="mu cm">«'+esc(o.comment)+'»</div>';
  h+='<div class="mu">принял(а) '+esc(o.by||"—")+" · "+dm(o.created)+"</div>";
- h+='<div class="ord-b"><button class="sm ok" onclick="MGS.arm(this,\'ship\','+o.id+')">Отправлен</button><button class="sm gh" onclick="MGS.arm(this,\'cancel\','+o.id+')">Отменить</button></div></div>';
+ h+='<div class="ord-b"><button class="sm ok" onclick="MGS.arm(this,\'ship\','+o.id+')">Отправлен</button><button class="sm gh2" onclick="MGS.editOrder('+o.id+')">Изменить</button><button class="sm gh" onclick="MGS.arm(this,\'cancel\','+o.id+')">Отменить</button></div></div>';
  return h}
 function arm(b,act,id){var k=act+id;
  if(armed[k]){armed={};if(act=="ship")call("apiShipOrder",[id],"Заказ №"+id+" отправлен ✓");else call("apiCancelOrder",[id],"Заказ №"+id+" отменён");return}
@@ -209,7 +222,7 @@ function colorVal(){var e=$("col");return e&&e.value.trim()?e.value.trim():main(
 function findCol(w){w=norm(w).replace(/[^a-zа-я]/g,"");if(!w)return main();for(var i=0;i<S.colors.length;i++){var n=norm(S.colors[i]);if(n.indexOf(w)==0||(w.length>=3&&w.indexOf(n.slice(0,4))==0))return S.colors[i]}return null}
 function head(t){return'<div class="panel-h"><h2>'+t+'</h2><button class="x" onclick="MGS.closePanel()">Закрыть</button></div>'}
 function openPanel(t,keep){P=t;lastPanel=t;var h="",s=S;cancelArmed=false;
- if(t=="order"){h+=head("Новый заказ");
+ if(t=="order"){h+=head('<span id="ordTitle">Новый заказ</span>');
   h+='<div class="line"><label class="lbl" for="city">Город</label><input id="city" class="wide" placeholder="например, Казань" autocomplete="off" oninput="MGS.upd()"></div>';
   h+='<div class="hint">Сколько комплектов (по '+s.setSize+" шт):</div>";
   s.sizes.forEach(function(z){h+='<div class="row"><span class="sz">'+z.size+" см</span>"+stepper("o"+z.size,0)+'<span class="sets" id="fr'+z.size+'"></span></div>'});
@@ -227,7 +240,12 @@ function openPanel(t,keep){P=t;lastPanel=t;var h="",s=S;cancelArmed=false;
   h+='<div class="hint">Это фактическое количество звеньев на полке, резерв заказов сюда не входит.</div><button id="go" class="big" onclick="MGS.submitFix()">Сохранить</button>'}
  $("panel").innerHTML=h;$("panel").className="card";$("main").className="hidden";upd();window.scrollTo(0,0);tgBack(true);
  if(t=="order"&&!keep)setTimeout(function(){try{$("city").focus()}catch(e){}},50)}
-function closePanel(){$("panel").className="card hidden";$("main").className="";P=null;tgBack(false)}
+function closePanel(){$("panel").className="card hidden";$("main").className="";P=null;EDIT=null;tgBack(false)}
+function editOrder(id){var o=S.orders.filter(function(x){return x.id==id})[0];if(!o)return;openPanel("order");EDIT=o;fillEdit()}
+function fillEdit(){var o=EDIT;$("ordTitle").textContent="Изменить заказ №"+o.id;$("city").value=o.city;$("cmt").value=o.comment||"";
+ o.items.forEach(function(i){if($("o"+i.size))$("o"+i.size).value=i.count});
+ if(o.color!=main()){otherColor();$("col").value=o.color}
+ $("go").textContent="Сохранить изменения";upd()}
 function fillFix(){var c=$("fixCol").value;$("fixNew").className=c=="__new"?"":"hidden";S.sizes.forEach(function(z){$("f"+z.size).value=c=="__new"?0:(z.qty[c]||0)})}
 function items(pre){return S.sizes.map(function(z){return{size:z.size,count:val(pre+z.size)}}).filter(function(i){return i.count>0})}
 function etaMs(){var t=$("etaT")&&$("etaT").value;if(t){var p=t.split(":"),d=new Date();d.setHours(+p[0],+p[1],0,0);if(d.getTime()<Date.now())d.setDate(d.getDate()+1);return d.getTime()}
@@ -236,12 +254,13 @@ function upd(){
  if(P=="start"){var it=items("n"),n=it.reduce(function(a,b){return a+b.count},0);$("go").disabled=!n;
   var e=etaMs();$("etaLine").innerHTML=n?("Всего "+n+" шт · примерно "+dur((e-Date.now())/60000)+' · <span class="nw">готово ~ <b>'+hm(e)+"</b></span>"):"Выбери хотя бы одно звено"}
  if(P=="order"){var c=findCol(colorVal()),tot=0,short=[];
-  S.sizes.forEach(function(z){var av=c?free(z,c):0,w=val("o"+z.size);tot+=w;$("fr"+z.size).textContent="своб. "+Math.floor(av/S.setSize);if(w*S.setSize>av)short.push(z.size+" см — "+(w*S.setSize-av)+" шт")});
+  S.sizes.forEach(function(z){var av=c?free(z,c):0,w=val("o"+z.size);if(EDIT&&c&&findCol(EDIT.color)==c)EDIT.items.forEach(function(i){if(i.size==z.size)av+=i.count*S.setSize});tot+=w;$("fr"+z.size).textContent="своб. "+Math.floor(av/S.setSize);if(w*S.setSize>av)short.push(z.size+" см — "+(w*S.setSize-av)+" шт")});
   var city=$("city").value.trim();$("go").disabled=!tot||!city;
   $("ordInfo").innerHTML=!tot?"Выбери хотя бы один комплект.":(short.length?'<span class="wt">Не хватает: '+short.join(", ")+".</span> Заказ всё равно создастся — звенья нужно будет допечатать.":'<span class="okt">Всё есть на складе</span> — комплекты уйдут в резерв.')+(tot&&!city?" Впиши город.":"")}
  if(P=="acc"){var g=0,b=0;S.job.items.forEach(function(it){var e=$("g"+it.size);if(val("g"+it.size)>it.count)e.value=it.count;var v=Math.min(it.count,val("g"+it.size)),bb=it.count-v;g+=v;b+=bb;$("b"+it.size).innerHTML=bb?'<span class="bad">брак '+bb+"</span>":"из "+it.count});
   $("go").textContent=g?("Принять: "+g+" шт на склад"+(b?" · брак "+b:"")):("Всё в брак ("+b+" шт)");$("go").className=g?"big ok":"big badbtn"}}
-function submitOrder(){call("apiNewOrder",[$("city").value.trim(),$("cmt").value.trim(),colorVal(),items("o")],"Заказ создан ✓")}
+function submitOrder(){var a=[$("city").value.trim(),$("cmt").value.trim(),colorVal(),items("o")];
+ if(EDIT)call("apiEditOrder",[EDIT.id].concat(a),"Заказ №"+EDIT.id+" изменён ✓");else call("apiNewOrder",a,"Заказ создан ✓")}
 function submitStart(){call("apiStartPrint",[colorVal(),items("n"),etaMs()],"Записал: на печати ✓")}
 function submitAcc(){var it=S.job.items.map(function(i){return{size:i.size,good:Math.min(i.count,val("g"+i.size))}});call("apiAcceptPrint",[it],"Принято ✓")}
 function submitFix(){var c=$("fixCol").value;if(c=="__new")c=$("fixNew").value.trim();if(!c){toast("Впиши название цвета");return}var v={};S.sizes.forEach(function(z){v[z.size]=val("f"+z.size)});call("apiSetStock",[c,v],"Сохранил ✓")}
