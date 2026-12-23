@@ -36,9 +36,10 @@ h2:before{content:"";width:12px;height:7px;border-radius:7px 0;background:var(--
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
 .sz{font-weight:600;min-width:52px}
 .sets{color:var(--mu);font-size:14px;min-width:62px;text-align:right}
-.tbl .tr{display:grid;grid-template-columns:64px 1fr 1fr 1fr;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tbl .tr{display:grid;grid-template-columns:56px 1.55fr 1fr 1fr;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 .tbl .tr span{text-align:right}.tbl .tr span:first-child{text-align:left;font-weight:600}
 .tbl .th{border-top:0;color:var(--mu);font-size:12.5px;padding-top:0;letter-spacing:.02em}.tbl .th span:first-child{font-weight:400}
+.tbl .lack{display:inline-block;width:46px;margin-left:7px;text-align:left;font-style:normal;font-size:13px;font-weight:400;opacity:.45;white-space:nowrap}
 .tbl b{font-family:"Playfair Display",Georgia,serif;font-size:18px;font-weight:600}
 .hint{color:var(--mu);font-size:14px;margin-top:10px}
 .warn{color:var(--warn);font-size:14px;margin-top:10px;font-weight:600;border-left:3px solid var(--warn);padding:2px 0 2px 9px}
@@ -479,7 +480,7 @@ function setCfg(c,per){C={pad:N(c&&c.pad!=null?c.pad:4),top:N(c&&c.top),mat:N(c&
 return {run,cancel,setCfg,grams,linksOf};
 })();
 
-var VER="11",KEY=(new URLSearchParams(location.search).get("k")||""),API="https://script.google.com/macros/s/AKfycbznEZgZJ7AYCzsW_Tj9-vtp0jJX396qWrtYn-ZkSq9-NtggNgxyb8CcH1QfojQd1GRHeA/exec",INIT="",EDIT=null,PACKO=null,S=null,busy=false,P=null,lastPanel=null,armed={};
+var VER="12",KEY=(new URLSearchParams(location.search).get("k")||""),API="https://script.google.com/macros/s/AKfycbznEZgZJ7AYCzsW_Tj9-vtp0jJX396qWrtYn-ZkSq9-NtggNgxyb8CcH1QfojQd1GRHeA/exec",INIT="",EDIT=null,PACKO=null,S=null,busy=false,P=null,lastPanel=null,armed={};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function main(){return S.colors[0]}
@@ -564,9 +565,11 @@ function arm(b,act,id){var k=act+id;
  if(armed[k]){armed={};if(act=="ship")call("apiShipOrder",[id],"Заказ №"+id+" отправлен ✓");else call("apiCancelOrder",[id],"Заказ №"+id+" отменён");return}
  armed={};armed[k]=1;var old=b.textContent;b.textContent=act=="ship"?"Точно отправлен?":"Точно отменить?";
  setTimeout(function(){if(armed[k]){delete armed[k];b.textContent=old}},4000)}
-function stockCard(){var c=main(),fr=0,rs=0,h='<div class="card tbl"><h2>Остатки · '+esc(lc(c))+'</h2><div class="tr th"><span></span><span>шт</span><span>компл.</span><span>резерв</span></div>';
+/* есть полный комплект и начат следующий: сколько звеньев до него не хватает */
+function lack(q){var m=q%S.setSize;return q>S.setSize&&m?"ещё "+(S.setSize-m):""}
+function stockCard(){var c=main(),fr=0,rs=0,h='<div class="card tbl"><h2>Остатки · '+esc(lc(c))+'</h2><div class="tr th"><span></span><span class="q">шт<i class="lack"></i></span><span>компл.</span><span>резерв</span></div>';
  S.sizes.forEach(function(z){var q=z.qty[c]||0,r=(z.res[c]||0)/S.setSize;fr+=Math.floor(free(z,c)/S.setSize);rs+=r;
-  h+='<div class="tr"><span>'+z.size+' см</span><span><b>'+q+"</b></span><span>"+Math.floor(q/S.setSize)+"</span><span>"+(r||"—")+"</span></div>"});
+  h+='<div class="tr"><span>'+z.size+' см</span><span class="q"><b>'+q+'</b><i class="lack">'+lack(q)+"</i></span><span>"+Math.floor(q/S.setSize)+"</span><span>"+(r||"—")+"</span></div>"});
  h+='<div class="hint">Свободно комплектов: <b>'+fr+"</b>"+(rs?" · в резерве: "+rs:"")+"</div>";
  if(S.need.length)h+='<div class="warn">Допечатать под заказы: '+S.need.map(function(n){return n.size+" см — "+n.pieces+" шт"+(n.color!=c?" ("+esc(lc(n.color))+")":"")}).join(", ")+"</div>";
  S.colors.slice(1).forEach(function(col){var parts=S.sizes.filter(function(z){return z.qty[col]>0}).map(function(z){return z.size+" см — "+z.qty[col]+" шт"});if(parts.length)h+='<div class="other">'+esc(col)+": "+parts.join(", ")+"</div>"});
